@@ -3,7 +3,7 @@ export const site = {
   /** App Store link. `null` while the app is not live: the buttons read "Em breve". */
   appStoreUrl: null as string | null,
   /** Support e-mail shown on /suporte/. `null` hides the e-mail block. */
-  supportEmail: null as string | null,
+  supportEmail: 'gabriel.fm.fachini+fachina@gmail.com' as string | null,
   /** Last review of the legal pages. */
   legalUpdatedAt: '2 de dezembro de 2026',
   legalUpdatedAtEn: 'December 2, 2026',
