@@ -1,0 +1,127 @@
+/* Apple-style system: SF via the system stack (no web fonts: nothing is
+   loaded from third parties), white or black page following the OS. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --hair: rgba(0, 0, 0, 0.1);
+  --card: #f5f5f7;
+  --nav: rgba(255, 255, 255, 0.72);
+  --link: #0066cc;
+  --keep: #34c759;
+  --delete: #ff3b30;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.16);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-alt: #0b0b0c;
+    --fg: #f5f5f7;
+    --muted: #86868b;
+    --hair: rgba(255, 255, 255, 0.14);
+    --card: #161617;
+    --nav: rgba(22, 22, 23, 0.72);
+    --link: #2997ff;
+    --keep: #30d158;
+    --delete: #ff453a;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+
+.wrap { width: min(980px, 100% - 44px); margin-inline: auto; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 48px;
+  background: var(--nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hair);
+}
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 28px; }
+.nav__brand { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 600; font-size: 19px; margin-right: auto; }
+.nav__brand:hover { text-decoration: none; }
+.nav__brand img { width: 24px; height: 24px; border-radius: 6px; }
+.nav__link { color: var(--fg); opacity: 0.8; font-size: 12px; letter-spacing: -0.01em; }
+.nav__link:hover { opacity: 1; text-decoration: none; }
+.nav__link[aria-current="page"] { opacity: 1; font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 980px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 17px;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.btn:hover { text-decoration: none; transform: scale(1.03); }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: default; transform: none; }
+.btn--small { padding: 4px 12px; font-size: 12px; }
+.textlink { font-size: 17px; }
+.textlink::after { content: " ›"; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--bg-alt); color: var(--muted); font-size: 12px; padding: 22px 0 40px; border-top: 1px solid var(--hair); }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.footer nav { display: flex; gap: 20px; }
+.footer a { color: var(--muted); }
+
+/* ---------- Legal pages ---------- */
+.legal { padding: 72px 0 120px; }
+.legal .wrap { width: min(692px, 100% - 44px); }
+.legal__eyebrow { color: var(--muted); font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.legal h1 { font-size: clamp(40px, 6vw, 56px); line-height: 1.07; letter-spacing: -0.005em; margin: 0 0 14px; }
+.legal__meta { color: var(--muted); margin: 0 0 48px; }
+.legal h2 { font-size: 24px; line-height: 1.17; letter-spacing: 0.009em; margin: 44px 0 10px; }
+.legal p, .legal li { color: var(--fg); }
+.legal ul { padding-left: 1.2em; }
+.legal__divider { border: 0; border-top: 1px solid var(--hair); margin: 88px 0 64px; }
+.legal__card { background: var(--card); border-radius: 18px; padding: 28px 30px; margin: 28px 0; }
+.legal__card p { margin: 0; }
+.legal__card p + p { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .nav .wrap { gap: 18px; }
+  .nav__link--hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
