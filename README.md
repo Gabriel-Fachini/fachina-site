@@ -20,5 +20,4 @@ npm run dev
 ## Publicar
 
 Todo push na `main` publica no GitHub Pages (`.github/workflows/deploy.yml`).
-Sem `public/CNAME`, o site sai em `/fachina-site/`. Para usar o domínio próprio, crie `public/CNAME`
-com `fachina.com.br` e aponte o DNS no registro.br para o GitHub Pages.
+O domínio `fachina.com.br` vem de `public/CNAME` (DNS no registro.br apontando para o GitHub Pages). Sem esse arquivo, o site sai em `/fachina-site/`.
