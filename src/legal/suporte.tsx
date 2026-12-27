@@ -1,5 +1,5 @@
-import { site } from '../config'
-import { mountLegalPage } from './LegalPage'
+import { href, site } from '../config'
+import { mountLegalPage } from './mountLegalPage'
 
 const contact = (lang: 'pt' | 'en') =>
   site.supportEmail ? (
@@ -29,7 +29,11 @@ mountLegalPage({
       </p>
 
       <h2>O app envia minhas fotos para algum lugar?</h2>
-      <p>Não. Toda a análise acontece no seu iPhone. O Fachina não tem servidores e não coleta dados.</p>
+      <p>
+        O Fachina analisa as fotos no seu iPhone. Nas versões que mostram o nome do lugar, ao abrir as informações
+        de uma foto com localização, o app pode consultar a Apple com as coordenadas arredondadas. A foto não vai
+        junto. Saiba mais na <a href={href('/privacidade/')}>política de privacidade</a>.
+      </p>
 
       <h2>Dei acesso só a algumas fotos. E agora?</h2>
       <p>
@@ -46,7 +50,7 @@ mountLegalPage({
       </p>
 
       <h2>Meu progresso some se eu trocar de iPhone?</h2>
-      <p>Sim. O progresso fica só no aparelho, para que nada saia dele.</p>
+      <p>O Fachina salva o progresso no aparelho e não o sincroniza entre iPhones.</p>
     </>
   ),
   english: (
@@ -63,7 +67,11 @@ mountLegalPage({
       </p>
 
       <h2>Does the app send my photos anywhere?</h2>
-      <p>No. All analysis happens on your iPhone. Fachina has no servers and collects no data.</p>
+      <p>
+        Fachina analyzes photos on your iPhone. In versions that display place names, opening the details of a
+        photo with a location may send its rounded coordinates to Apple to look up the place name. The photo
+        itself is not sent. Learn more in the <a href={href('/privacidade/#en')}>privacy policy</a>.
+      </p>
 
       <h2>I only allowed access to some photos. What now?</h2>
       <p>
@@ -78,7 +86,7 @@ mountLegalPage({
       <p>Open the Fachina Pro screen and tap "Restore Purchases". Use the same Apple ID you bought with.</p>
 
       <h2>Does my progress carry over to a new iPhone?</h2>
-      <p>No. Progress stays on the device, so nothing leaves it.</p>
+      <p>Fachina saves progress on your device and does not sync it between iPhones.</p>
     </>
   ),
 })

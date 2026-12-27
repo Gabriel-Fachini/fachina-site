@@ -1,60 +1,38 @@
-// Renders public/og-image.jpg (1200×630), the link preview used by WhatsApp,
-// iMessage, X, etc. Centered layout so the square crop some apps make
-// (WhatsApp's small preview) still shows the icon and the name.
-//
-// Run from the repo root:  swift scripts/og-image.swift
+// Build the two social previews from the same art as the first HTML frame.
+// Run from the site root with swift scripts/og-image.swift on macOS.
 import AppKit
 
-let W = 1200, H = 630
-let rep = NSBitmapImageRep(
-  bitmapDataPlanes: nil, pixelsWide: W, pixelsHigh: H, bitsPerSample: 8, samplesPerPixel: 4,
-  hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
-NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-let canvas = NSRect(x: 0, y: 0, width: W, height: H)
+func render(_ english: Bool) throws {
+    let rep = NSBitmapImageRep(
+        bitmapDataPlanes: nil, pixelsWide: 1200, pixelsHigh: 630, bitsPerSample: 8,
+        samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+        bytesPerRow: 0, bitsPerPixel: 0)!
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    NSColor.black.setFill()
+    NSRect(x: 0, y: 0, width: 1200, height: 630).fill()
+    NSImage(contentsOfFile: "public/story/brush.webp")!.draw(in: NSRect(x: 599, y: 10, width: 607, height: 607))
 
-// Background: Apple-style off-white with a soft orange glow (the icon color) behind the icon.
-NSColor(srgbRed: 0.961, green: 0.961, blue: 0.969, alpha: 1).setFill()
-canvas.fill()
-NSGradient(colors: [
-  NSColor(srgbRed: 1.0, green: 0.45, blue: 0.0, alpha: 0.14),
-  NSColor(srgbRed: 1.0, green: 0.45, blue: 0.0, alpha: 0.0),
-])!.draw(fromCenter: NSPoint(x: 600, y: 420), radius: 0, toCenter: NSPoint(x: 600, y: 420), radius: 420, options: [])
-
-// App icon with the iOS squircle-ish corner and a soft shadow.
-let iconSize: CGFloat = 200
-let iconRect = NSRect(x: (CGFloat(W) - iconSize) / 2, y: 330, width: iconSize, height: iconSize)
-let iconPath = NSBezierPath(roundedRect: iconRect, xRadius: iconSize * 0.225, yRadius: iconSize * 0.225)
-NSGraphicsContext.saveGraphicsState()
-let shadow = NSShadow()
-shadow.shadowColor = NSColor.black.withAlphaComponent(0.18)
-shadow.shadowBlurRadius = 36
-shadow.shadowOffset = NSSize(width: 0, height: -14)
-shadow.set()
-NSColor.white.setFill()
-iconPath.fill()
-NSGraphicsContext.restoreGraphicsState()
-NSGraphicsContext.saveGraphicsState()
-iconPath.addClip()
-NSImage(contentsOfFile: "public/app-icon.png")!.draw(in: iconRect)
-NSGraphicsContext.restoreGraphicsState()
-
-func drawCentered(_ text: String, y: CGFloat, size: CGFloat, weight: NSFont.Weight, color: NSColor, kern: CGFloat) {
-  let attrs: [NSAttributedString.Key: Any] = [
-    .font: NSFont.systemFont(ofSize: size, weight: weight),
-    .foregroundColor: color,
-    .kern: kern,
-  ]
-  let str = NSAttributedString(string: text, attributes: attrs)
-  let s = str.size()
-  str.draw(at: NSPoint(x: (CGFloat(W) - s.width) / 2, y: y))
+    func label(_ value: String, x: CGFloat = 64, y: CGFloat, size: CGFloat, weight: NSFont.Weight, color: NSColor = .white) {
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .kern: -size * 0.035
+        ]
+        (value as NSString).draw(at: NSPoint(x: x, y: y), withAttributes: attributes)
+    }
+    let tile = NSRect(x: 64, y: 476, width: 51, height: 51)
+    NSGraphicsContext.saveGraphicsState()
+    NSBezierPath(roundedRect: tile, xRadius: 12, yRadius: 12).addClip()
+    NSImage(contentsOfFile: "public/story/icon.webp")!.draw(in: tile)
+    NSGraphicsContext.restoreGraphicsState()
+    label("Fachina", x: 128, y: 482, size: 34, weight: .semibold)
+    label(english ? "More space." : "Mais espaço.", y: 321, size: 73, weight: .bold)
+    label(english ? "More memories." : "Mais memórias.", y: 246, size: 73, weight: .bold)
+    label(english ? "Organize your iPhone photos" : "Organize a galeria do iPhone", y: 172, size: 32, weight: .medium)
+    label(english ? "with a swipe." : "com um deslize.", y: 134, size: 32, weight: .medium)
+    NSGraphicsContext.current = nil
+    let name = english ? "og-en.jpg" : "og-image.jpg"
+    let jpeg = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9])!
+    try jpeg.write(to: URL(fileURLWithPath: "public/" + name))
 }
 
-let ink = NSColor(srgbRed: 0.114, green: 0.114, blue: 0.122, alpha: 1)
-let gray = NSColor(srgbRed: 0.43, green: 0.43, blue: 0.45, alpha: 1)
-drawCentered("Fachina", y: 210, size: 92, weight: .bold, color: ink, kern: -2.5)
-drawCentered("Faxina na galeria com um swipe.", y: 148, size: 40, weight: .semibold, color: ink, kern: -0.6)
-drawCentered("Tudo no seu iPhone. Sem conta, sem anúncios, sem rastreamento.", y: 92, size: 26, weight: .regular, color: gray, kern: -0.2)
-
-NSGraphicsContext.current = nil
-try! rep.representation(using: .jpeg, properties: [.compressionFactor: 0.86])!.write(to: URL(fileURLWithPath: "public/og-image.jpg"))
-print("public/og-image.jpg written")
+try render(false)
+try render(true)

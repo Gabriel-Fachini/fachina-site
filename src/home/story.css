@@ -1,0 +1,141 @@
+/* One native sticky stage. No touch or wheel interception. */
+.opening { position: relative; z-index: 1; pointer-events: none }
+.motion + #chapters .reveal { background: #fafafa }
+.motion + #chapters .reveal::after { content: ''; display: block; height: 85svh }
+.motion + #chapters .similar { position: sticky; top: 0 }
+.motion #como-funciona { position: absolute; top: var(--gallery-at) }
+.motion #experimentar { position: absolute; top: var(--deck-at) }
+.opening a, .phone { pointer-events: auto }
+[hidden] { display: none !important }
+.bar.ink { color: #141416 }
+.bar.ink .brand { text-shadow: 0 1px 10px #fff9 }
+.bar.ink .install span { color: white; background: #131315 }
+.brand { transition: color .16s }
+.install span { transition: color .15s, background .15s }
+.orb canvas, .orb img, .film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.orb canvas { visibility: hidden }
+.orb.rendered canvas { visibility: visible }
+.orb.rendered img { visibility: hidden }
+.orb > img { opacity: var(--first, 1) }
+.orb > .still { opacity: var(--second, 0) }
+.film { transition: opacity .14s linear }
+.gallery, .decision, .sweep, .sweep > :not(.line) {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.gallery h2 {
+  position: absolute;
+  top: max(calc(var(--ceiling) + 14px), min(13.4svh, 31vw));
+  width: 100%;
+  font-size: clamp(28px,min(9.9vw,6.7svh),82px);
+}
+.simple .gallery { display: flex; flex-direction: column; align-items: center; justify-content: center }
+.simple .gallery h2 { position: static; margin-top: var(--ceiling) }
+.simple .gallery img {
+  width: min(210vw, 88svh);
+  height: 78%;
+  min-height: 0;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, #000 8%);
+}
+.decision {
+  --gap: max(18px, 3.4svh);
+  --phone-bg: radial-gradient(ellipse 90% 61% at 0 70%,#462125,transparent 82%),linear-gradient(#000 15%, #18181a 69%, #080809);
+  background: var(--phone-bg);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  gap: var(--gap);
+  padding: calc(var(--ceiling) + 1.5svh) 0 calc(var(--safe-b) + 5svh);
+  isolation: isolate;
+}
+.phone-backdrop { position: absolute; inset: 0; z-index: -1; background: var(--phone-bg) }
+.daylight, .light-right, .light-left { position: absolute; z-index: -1; inset: 0 }
+.daylight { background: radial-gradient(ellipse 80% 40% at 100% 62%,#92f3cc,transparent 90%),radial-gradient(ellipse 75% 37% at 0 68%,#ffd4db,transparent 92%),linear-gradient(#040405,#252527 23%,#c4c6c9 50%,#f9f9fa 86%,#fff) }
+.light-right { background: radial-gradient(ellipse 65% 44% at 99% 64%,#59eab483,transparent) }
+.light-left { background: radial-gradient(ellipse 75% 47% at 0 65%,#df2f50b0,transparent) }
+.decision h2 { font-size: clamp(26px, min(11.1vw,5.5svh),60px); line-height: .99 }
+.phone { position: relative; height: 100%; min-height: 0; max-height: min(126vw,675px); aspect-ratio: 1 / 2.1 }
+.instructions { height: 3.25rem; padding-inline: 12px; line-height: 1.3 }
+.instructions strong { font-size: clamp(18px, min(5.35vw, 3.4svh), 26px); letter-spacing: -.03em }
+.instructions p { font-size: clamp(15px, min(4.2vw,2.8svh),18px); margin-top: 5px; opacity: .84; font-weight: 510 }
+.drop {
+  position: absolute;
+  width: 15%; aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 36% 15% at 31% 13%,#fff,transparent 80%),radial-gradient(circle at 45% 44%,transparent 43%,#aee3ff50 59%,#ffccdf87 66%,transparent 71%);
+  box-shadow: inset 1px 2px 3px #fff,inset 3px -4px 4px #fee6b084,inset -2px 1px 6px #ca95fb72,0 3px 9px #2600490f;
+}
+.drop:nth-of-type(1) { top: 10%; left: 107% }
+.drop:nth-of-type(2) { top: 5%; width: 6%; left: 118% }
+.drop:nth-of-type(3) { bottom: 13%; right: 110%; width: 13% }
+.sweep { z-index: 8; pointer-events: none }
+.sweep canvas, .sweep img { width: 100%; height: 100%; object-fit: cover }
+.sweep .line {
+  position:absolute;
+  width: 60%; height: 145%; top: -22%; translate: -50% 0;
+  background: linear-gradient(90deg, transparent,#ffa8515e 42%, #ffe4c5 50%, #fff9ed 57%, transparent);
+  transform: skewX(-16deg);
+}
+.simple .stage { position: static; height: auto }
+.simple .intro, .simple .gallery, .simple .decision { position: relative; inset: 0; height: max(100svh, 535px) }
+.simple .intro { padding-top: calc(var(--ceiling) + 3svh) }
+.simple .down { bottom: max(12px, var(--safe-b)) }
+@media(max-height: 680px) {
+  .decision { --gap: 14px; padding-bottom: max(2svh, var(--safe-b)) }
+  .instructions strong { font-size: 18px }
+  .gallery h2 { font-size: min(9.8vw,5.9svh) }
+}
+@media(min-aspect-ratio:11/10) {
+
+  .decision {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    padding: var(--ceiling) max(var(--gutter),calc(50vw - 685px)) 5svh;
+    text-align: left;
+    --phone-bg: #060505;
+  }
+  .decision h2 { width: 100%; align-self: end; font-size: min(6.75vw,11svh,96px) }
+  .phone { grid-column: 2; grid-row: 1 / 3; max-height: min(81svh,750px) }
+  .instructions { padding: 0; height: auto; justify-self: start; align-self: start; color: #fff !important }
+  .daylight { background: radial-gradient(ellipse 57% 70% at 81% 66%, #efffff 0%,#9dceba 31%,transparent 90%) }
+  .light-left { background: radial-gradient(ellipse 40% 54% at 55% 55%,#e6415f99,transparent) }
+  .light-right { background: radial-gradient(ellipse 40% 54% at 100% 62%,#2aed9596,transparent) }
+}
+@media(min-aspect-ratio: 11/10) and (max-height:540px) {
+  .decision h2 { font-size: min(6vw,9svh) }
+  .instructions strong { font-size: 17px }
+  .instructions p { font-size: 14px }
+  .phone { max-height: 70svh }
+}
+
+/* The scroll ruler stays fixed as Safari's bars retract. Only the visible
+   stage and its overlap with Parecidas follow the dynamic viewport. */
+.scroll-marker { position:absolute; width:1px; height:100svh; pointer-events:none }
+.motion { --visible: 100dvh }
+.opening.motion { height: calc(var(--visible) + var(--run)) }
+.motion .stage { height: var(--visible) }
+.motion + #chapters { margin-top: calc(-100dvh - 85svh) }
+.motion .gallery { z-index: 2; background: transparent; pointer-events: none }
+.jump {
+  position: fixed;
+  top: calc(var(--ceiling) + 10px);
+  left: 50%;
+  translate: -50%;
+  z-index: 15;
+  padding: 12px 18px;
+  color: white;
+  background: #111;
+  border-radius: 100px;
+  text-align: center;
+}
+.opening .jump:not(:focus) { clip-path: inset(50%); pointer-events: none }

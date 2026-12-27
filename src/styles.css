@@ -93,7 +93,9 @@ img { display: block; max-width: 100%; }
 }
 .btn:hover { text-decoration: none; transform: scale(1.03); }
 .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; transform: none; }
-.btn--small { padding: 4px 12px; font-size: 12px; }
+.btn--small { padding: 10px 14px; font-size: 14px; min-height: 44px; }
+.nav__link, .footer a { display: inline-flex; min-height: 44px; align-items:center }
+.legal #en { scroll-margin-top: 65px }
 .textlink { font-size: 17px; }
 .textlink::after { content: " ›"; }
 

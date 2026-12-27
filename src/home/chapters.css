@@ -1,0 +1,30 @@
+.privacy {
+  min-height: 100svh;
+  padding: calc(var(--ceiling) + 3svh) 0 max(7svh, var(--safe-b));
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  align-content: space-evenly;
+  background: #000;
+  position: relative;
+  text-align: center;
+  overflow: clip;
+  color: white;
+}
+.privacy h2 { font-size: clamp(36px,min(11.9vw,5.65svh),78px); z-index: 1 }
+.privacy .product-shot { width: min(119vw, 56svh); margin: -2svh 0 }
+.product-shot { aspect-ratio: 1; position: relative }
+.product-shot img { width: 100%; height: 100%; object-fit: contain }
+.privacy > div:last-child { font-size: clamp(17px, min(4.9vw,2.45svh),24px); line-height:1.29; margin-inline: 12px; z-index: 1 }
+.privacy p { font-weight: 500; color: #c7c7cd }
+.privacy strong { display: block; margin-top: 7px; font-weight: 650 }
+.language { display: flex; min-height: 50px; font-size: 14px; align-items: center; color: #bfbfc6; justify-content: center; padding-bottom: max(20px,var(--safe-b)) }
+.language:hover { color: white; text-decoration: underline }
+@media(min-width: 840px) and (min-aspect-ratio: 11/10) {
+  .privacy { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; padding-inline: max(var(--gutter),calc(50vw - 675px)); text-align: left; gap: 2em }
+  .privacy h2 { font-size: min(7.5vw,12svh,100px); align-self:end; justify-self:start }
+  .privacy .product-shot { width: min(55vw,80svh,780px); grid-column:2;grid-row:1/3 }
+  .privacy > div:last-child { margin: 0; align-self:start; justify-self:start }
+}
+.privacy .product-shot { mask-image: radial-gradient(ellipse 59% 56% at 50% 48%,black 66%, transparent 94%) }
+.invitation-art .product-shot { mask-image:linear-gradient(transparent,#000 8% 91%, transparent) }

@@ -1,13 +1,23 @@
-/** Site-wide settings. Fill these before linking the site in App Store Connect. */
+import { appStoreLink, campaignQuery } from './storeLink'
+
+const incoming = typeof window === 'undefined' ? '' : window.location.search
+const originQuery = campaignQuery(incoming)
+
 export const site = {
-  /** App Store link. `null` while the app is not live: the buttons read "Em breve". */
-  appStoreUrl: null as string | null,
+  appStoreUrl: appStoreLink(incoming),
   /** Support e-mail shown on /suporte/. `null` hides the e-mail block. */
   supportEmail: 'gabriel.fm.fachini+fachina@gmail.com' as string | null,
-  /** Last review of the legal pages. */
+  /** Terms and privacy are reviewed independently. */
   legalUpdatedAt: '2 de dezembro de 2026',
   legalUpdatedAtEn: 'December 2, 2026',
+  privacyUpdatedAt: '26 de dezembro de 2026',
+  privacyUpdatedAtEn: 'December 26, 2026',
 }
 
 /** Builds a link that respects Vite's `base` (GitHub Pages project path or custom domain). */
-export const href = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+export function href(path: string) {
+  const [route, anchor] = path.split('#')
+  const base = import.meta.env.BASE_URL + route.replace(/^\//, '')
+  // Only the approved pair follows internal page links. Assets stay cacheable.
+  return base + (route.endsWith('/') ? originQuery : '') + (anchor ? '#' + anchor : '')
+}

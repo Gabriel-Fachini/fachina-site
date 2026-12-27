@@ -2,31 +2,104 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="/src/home/home.css" />
     <link rel="icon" type="image/png" href="/app-icon.png" />
     <link rel="apple-touch-icon" href="/app-icon.png" />
-    <title>Fachina — faxina na galeria com um swipe</title>
-    <meta name="description" content="Fachina é um app para iPhone que limpa sua galeria de fotos com um swipe. Tudo acontece no seu aparelho." />
+    <title>Fachina — Limpe a galeria do iPhone com um deslize</title>
+    <meta name="description" content="Organize a galeria do iPhone com um deslize. Escolha o que fica e revise antes de apagar. Grátis para começar, sem cadastro ou rastreamento." />
     <link rel="canonical" href="https://fachina.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://fachina.com.br/" />
+    <link rel="alternate" hreflang="en" href="https://fachina.com.br/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://fachina.com.br/" />
+    <meta name="apple-itunes-app" content="app-id=6840192076" />
+    <meta name="referrer" content="no-referrer" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Fachina",
+        "description": "Organize a galeria do iPhone com um deslize. Escolha o que fica e revise antes de apagar. Grátis para começar, sem cadastro ou rastreamento.",
+        "operatingSystem": "iOS 26.0+",
+        "applicationCategory": "PhotographyApplication",
+        "inLanguage": [
+          "pt-BR",
+          "en"
+        ],
+        "url": "https://fachina.com.br/",
+        "downloadUrl": "https://apps.apple.com/app/id6840192076",
+        "image": "https://fachina.com.br/og-image.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
+    </script>
     <!-- Link preview (WhatsApp, iMessage, X, LinkedIn...). OG needs absolute URLs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fachina" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://fachina.com.br/" />
-    <meta property="og:title" content="Fachina — faxina na galeria com um swipe" />
-    <meta property="og:description" content="Fachina é um app para iPhone que limpa sua galeria de fotos com um swipe. Tudo acontece no seu aparelho." />
+    <meta property="og:title" content="Fachina — Limpe a galeria do iPhone com um deslize" />
+    <meta property="og:description" content="Organize a galeria do iPhone com um deslize. Escolha o que fica e revise antes de apagar. Grátis para começar, sem cadastro ou rastreamento." />
     <meta property="og:image" content="https://fachina.com.br/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ícone do Fachina e o texto: Faxina na galeria com um swipe." />
+    <meta property="og:image:alt" content="Pincel 3D do Fachina no globo de memórias. Mais espaço. Mais memórias." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="root"></div>
+    <header class="bar">
+      <a href="#inicio" class="brand"><img width="40" height="40" src="/story/icon.webp" alt="" />Fachina</a>
+      <a class="install" data-store href="https://apps.apple.com/app/id6840192076" aria-label="Baixar o Fachina na App Store"><span>Baixar</span></a>
+    </header>
+    <main id="inicio">
+      <div class="opening">
+        <div class="stage">
+          <section class="intro" aria-labelledby="titulo">
+            <div class="promise">
+              <h1 id="titulo">Mais espaço.<br />Mais memórias.</h1>
+              <p>Organize a galeria do iPhone com um deslize.</p>
+              <a class="badge" data-store href="https://apps.apple.com/app/id6840192076">
+                <img src="/story/app-store.svg" width="156" height="52" alt="Baixar na App Store" />
+              </a>
+            </div>
+            <div class="orb-space">
+              <div class="orb">
+                <img src="/story/brush.webp" alt="O pincel 3D do Fachina dentro do globo de memórias." fetchpriority="high" width="1152" height="1152" />
+              </div>
+            </div>
+            <a class="down" href="#como-funciona" aria-label="Ver como funciona" hidden>
+              <svg width="22" height="13" viewBox="0 0 22 13" aria-hidden="true">
+                <path d="m2 2 9 9 9-9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+              </svg>
+            </a>
+          </section>
+          <div id="root"></div>
+        </div>
+      </div>
+      <div id="chapters"></div>
+    </main>
+    <noscript>
+      <section class="summary">
+        <h2>Um gesto. Uma decisão.</h2>
+        <p>Esquerda para marcar, direita para manter. Você revisa e confirma antes de apagar. O Fachina analisa as fotos no seu iPhone.</p>
+        <p>Grátis com Neste Dia, meses, duplicatas e parecidas. O Pro inclui álbuns, categorias, grupos inteligentes e o calendário completo.</p>
+        <p>Requer iOS 26 ou superior.</p>
+      </section>
+    </noscript>
+    <footer class="after">
+      <span>Feito no Brasil por Gabriel Fachini.</span>
+      <nav aria-label="Rodapé">
+        <a href="/privacidade/">Privacidade</a>
+        <a href="/termos/">Termos de uso</a>
+        <a href="/suporte/">Suporte</a>
+      </nav>
+    </footer>
     <script type="module" src="/src/home/main.tsx"></script>
   </body>
 </html>

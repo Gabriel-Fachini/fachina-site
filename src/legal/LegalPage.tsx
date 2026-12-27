@@ -1,5 +1,4 @@
-import { StrictMode, type ReactNode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { useEffect, type ReactNode } from 'react'
 import { Footer, Nav } from '../components/Chrome'
 import '../styles.css'
 
@@ -13,7 +12,10 @@ type Props = {
   english: ReactNode
 }
 
-function LegalPage({ page, eyebrow, title, meta, children, english }: Props) {
+export function LegalPage({ page, eyebrow, title, meta, children, english }: Props) {
+  useEffect(() => {
+    if (window.location.hash === '#en') document.getElementById('en')?.scrollIntoView()
+  }, [])
   return (
     <>
       <Nav current={page} />
@@ -33,13 +35,5 @@ function LegalPage({ page, eyebrow, title, meta, children, english }: Props) {
       </main>
       <Footer />
     </>
-  )
-}
-
-export function mountLegalPage(props: Props) {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <LegalPage {...props} />
-    </StrictMode>,
   )
 }

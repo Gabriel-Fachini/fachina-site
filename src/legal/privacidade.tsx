@@ -1,29 +1,37 @@
 import { href, site } from '../config'
-import { mountLegalPage } from './LegalPage'
+import { mountLegalPage } from './mountLegalPage'
 
 mountLegalPage({
   page: 'privacidade',
   eyebrow: 'Fachina',
   title: 'Política de privacidade',
-  meta: `Atualizada em ${site.legalUpdatedAt}`,
+  meta: `Atualizada em ${site.privacyUpdatedAt}`,
   children: (
     <>
       <div className="legal__card">
-        <p><strong>Resumo: nada sai do seu iPhone.</strong></p>
-        <p>O Fachina não coleta, não envia e não vende nenhum dado seu.</p>
+        <p><strong>O Fachina analisa suas fotos no seu iPhone.</strong></p>
+        <p>Sem cadastro, anúncios ou rastreamento.</p>
       </div>
 
       <h2>Suas fotos</h2>
       <p>
         O app pede acesso à sua biblioteca de fotos para mostrar e apagar as fotos que você escolher. Toda a
-        análise (fotos parecidas, grupos e tamanhos) acontece no próprio aparelho. Nenhuma foto, miniatura ou
-        informação sobre elas é enviada para fora do seu iPhone.
+        análise (fotos parecidas, grupos e tamanhos) acontece no próprio aparelho. O Fachina não envia fotos
+        nem miniaturas para análise.
+      </p>
+
+      <h2>Localização nas informações da foto</h2>
+      <p>
+        Nas versões que mostram o nome do lugar, o Fachina só busca esse nome quando você abre as informações
+        de uma foto com localização. Para isso, o app envia à Apple a latitude e a longitude registradas na foto,
+        arredondadas para quatro casas decimais. A consulta não inclui a imagem, a data nem o identificador
+        da foto. A resposta fica na memória do app para evitar consultas repetidas.
       </p>
 
       <h2>Dados que coletamos</h2>
       <p>
-        Nenhum. O Fachina não tem servidores, não pede cadastro e não usa ferramentas de analytics, publicidade ou
-        rastreamento.
+        Não coletamos nem vendemos seus dados. O Fachina não tem servidores próprios e não usa ferramentas de
+        análise de uso, publicidade ou rastreamento.
       </p>
 
       <h2>Dados guardados no aparelho</h2>
@@ -56,22 +64,33 @@ mountLegalPage({
   english: (
     <>
       <h1>Privacy Policy</h1>
-      <p className="legal__meta">Updated {site.legalUpdatedAtEn}</p>
+      <p className="legal__meta">Updated {site.privacyUpdatedAtEn}</p>
 
       <div className="legal__card">
-        <p><strong>In short: nothing leaves your iPhone.</strong></p>
-        <p>Fachina does not collect, send or sell any of your data.</p>
+        <p><strong>Fachina analyzes your photos on your iPhone.</strong></p>
+        <p>No account, ads or tracking.</p>
       </div>
 
       <h2>Your photos</h2>
       <p>
         The app asks for access to your photo library to show and delete the photos you choose. All analysis
-        (similar photos, groups and sizes) happens on the device. No photo, thumbnail or information about them
-        ever leaves your iPhone.
+        (similar photos, groups and sizes) happens on the device. Fachina does not upload photos or thumbnails
+        for analysis.
+      </p>
+
+      <h2>Location in photo details</h2>
+      <p>
+        In versions that display place names, Fachina only contacts Apple for a place name when you open the
+        details of a photo that has a location. The app sends Apple the latitude and longitude recorded in
+        the photo, rounded to four decimal places. The request does not include the photo, its date or its
+        identifier. The app keeps the result in memory to avoid repeated requests.
       </p>
 
       <h2>Data we collect</h2>
-      <p>None. Fachina has no servers, no sign-up and no analytics, advertising or tracking tools.</p>
+      <p>
+        We do not collect or sell your data. Fachina has no servers of its own and uses no analytics, advertising
+        or tracking tools.
+      </p>
 
       <h2>Data stored on the device</h2>
       <p>

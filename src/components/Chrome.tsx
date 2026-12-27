@@ -31,15 +31,8 @@ export function Nav({ current }: { current: Page }) {
 
 export function AppStoreButton({ small = false }: { small?: boolean }) {
   const className = `btn${small ? ' btn--small' : ''}`
-  if (!site.appStoreUrl) {
-    return (
-      <span className={className} aria-disabled="true">
-        Em breve
-      </span>
-    )
-  }
   return (
-    <a className={className} href={site.appStoreUrl}>
+    <a className={className} href={site.appStoreUrl} aria-label="Baixar Fachina na App Store">
       Baixar
     </a>
   )

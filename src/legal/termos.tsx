@@ -1,5 +1,5 @@
 import { href, site } from '../config'
-import { mountLegalPage } from './LegalPage'
+import { mountLegalPage } from './mountLegalPage'
 
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 

@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
+        english: resolve(import.meta.dirname, 'en/index.html'),
         privacidade: resolve(import.meta.dirname, 'privacidade/index.html'),
         termos: resolve(import.meta.dirname, 'termos/index.html'),
         suporte: resolve(import.meta.dirname, 'suporte/index.html'),

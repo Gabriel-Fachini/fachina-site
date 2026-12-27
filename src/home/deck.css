@@ -1,0 +1,155 @@
+/* All sizes follow the phone width. The two strips in phone.webp are the
+   controls above and below the card from the official 1-swipe screenshot. */
+.deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  color: #151516;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.deck button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.deck:focus-visible, .deck button:focus-visible { outline: 3px solid #007aff; outline-offset: 2px; }
+.deck-frame, .deck { border-radius: 15.55% / 7.45%; }
+.deck-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(to right, #65636a .6%, #080808 .6% 99.4%, #65636a 99.4%);
+  box-shadow: 0 0 0 .55cqw #b0afb1, 0 0 0 1cqw #747376, 0 0 0 1.3cqw #e3e2e0,
+    0 12cqw 11cqw #0003, 0 1.5cqw 2cqw #0002;
+}
+.deck-frame::before {
+  content: '';
+  position: absolute;
+  inset: 17% 3.19% 12%;
+  background: linear-gradient(#fcfcfe, #f5f5f9);
+}
+.deck img { display: block; width: 100%; pointer-events: none; }
+.deck-top, .deck-bottom { position: absolute; overflow: hidden; left: 0; right: 0; }
+.deck-top { top: 0; height: 18.8%; }
+.deck-bottom { bottom: 0; height: 13.78%; }
+.deck-bottom img { position: absolute; bottom: 0; }
+.deck-counter {
+  position: absolute;
+  top: 9.2%;
+  left: 33%;
+  width: 29.7%;
+  height: 3.75%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+  border-radius: 1.4cqw;
+  background: #fafafa;
+  font-size: 3.10cqw;
+  font-weight: 700;
+}
+.deck-counter small {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+  color: #636368;
+  font-size: 2.65cqw;
+  font-weight: 520;
+  line-height: 1;
+}
+.deck-counter span { width: 20cqw; height: 1cqw; background: #d1d1d6; border-radius: 2px; overflow: hidden; }
+.deck-counter i { display: block; height: 100%; background: #29c775; transform-origin: left; }
+.deck-stack {
+  position: absolute;
+  inset: 16% 0;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.deck-card {
+  position: absolute;
+  width: 94%;
+  border-radius: 6cqw;
+  border: .68cqw solid #fffffff0;
+  background: white;
+  overflow: hidden;
+  pointer-events: none;
+}
+.deck-card img, .deck-grid img { height: 100%; object-fit: cover; }
+.deck-mark {
+  position: absolute;
+  bottom: 6cqw;
+  left: 6cqw;
+  width: 17cqw;
+  height: 17cqw;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg, #ff7380, #ed193d);
+  color: white;
+  box-shadow: inset 0 1px 2px #fffc, 0 4px 10px #0315;
+  border-radius: 50%;
+}
+.deck-mark[data-keep="true"] { left: auto; right: 6cqw; background: linear-gradient(140deg, #2cdd87, #00a853); }
+.deck-mark svg { width: 59%; }
+.deck[data-dragging] .deck-stack { cursor: grabbing; }
+.deck[data-manual]:not([data-dragging]) .deck-card {
+  transition: transform .29s cubic-bezier(.23,.72,.33,1), opacity .22s ease;
+}
+.deck[data-manual] .deck-counter i { transition: transform .18s; }
+.deck .deck-control {
+  position: absolute;
+  z-index: 7;
+  width: max(18cqw, 44px);
+  height: max(18cqw, 44px);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+.deck-control:hover:not(:disabled) { background: #8c8c9316; }
+.deck-control:active:not(:disabled) { background: #8c8c9330; }
+.deck-control:disabled { cursor: default; }
+.deck-drop, .deck-save { top: 90.16%; }
+.deck-reset, .deck-undo { top: 11.26%; }
+.deck-reset { left: 11.46%; }
+.deck-undo { left: 88.48%; }
+.deck-drop { left: 12.77%; }
+.deck-save { left: 87.29%; }
+.deck-undo:enabled { backdrop-filter: contrast(1.22); }
+.deck-review {
+  position: absolute;
+  z-index: 8;
+  inset: 8% 3.28% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5cqw;
+  background: linear-gradient(#fefefe, #f4f4f8);
+  text-align: center;
+  font-size: 5.2cqw;
+  font-weight: 530;
+  line-height: 1.3;
+}
+.deck-review strong { font-size: 10cqw; font-weight: 730; letter-spacing: -.04em; }
+.deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; width: 84%; }
+.deck-grid button { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4cqw; }
+.deck-grid .deck-mark { width: 10cqw; height: 10cqw; bottom: 2cqw; left: auto; right: 2cqw; }
+.deck-review > button {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 2cqw 10cqw;
+  border-radius: 44px;
+  font-size: max(13px, 5.8cqw);
+  font-weight: 610;
+  color: white;
+  background: #151516;
+}
+.deck-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) {
+  .deck[data-manual] .deck-card, .deck[data-manual] .deck-counter i { transition: none !important; }
+}
