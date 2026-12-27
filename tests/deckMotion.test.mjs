@@ -10,8 +10,8 @@ test('the four scroll swipes match the example, including on the way back', () =
     return [cards[index].id, Math.sign(x)]
   })
   assert.deepEqual(poses, [
-    ['blur', -1], ['dog', 1], ['print', -1], ['sunset', 1],
-    ['print', -1], ['dog', 1], ['blur', -1],
+    ['dog', 1], ['blur', -1], ['sunset', 1], ['print', -1],
+    ['sunset', 1], ['blur', -1], ['dog', 1],
   ])
 })
 

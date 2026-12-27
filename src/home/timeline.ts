@@ -1,22 +1,24 @@
-// Time is measured in screen lengths. All poses are absolute, including on a
-// reverse scroll, on a fast jump past a scene, and after restoring a tab.
-export const beats = { gallery: 1.72, deck: 3.42, review: 6.5, sweep: 7.25, end: 8.38 }
 export const clamp = (n: number) => Math.max(0, Math.min(1, n))
-export const mix = (a: number, b: number, t: number) => a + t * (b - a)
+export const beats = { landing: .82, swipe: 1.03, review: 2.97, end: 3.35 }
+
 export function ease(a: number, b: number, at: number) {
   const x = clamp((at - a) / (b - a))
   return x * x * (3 - 2 * x)
 }
 
-export function storyAt(time: number) {
-  const galleryTitle = ease(1.07, 1.37, time) * (1 - ease(2.21, 2.54, time))
+// Positions are in stable viewport heights. The title leaves before the phone
+// crosses the page, and the instructions appear only after the fan has closed.
+export function storyAt(t: number) {
   return {
-    title: 1 - ease(.04, .37, time),
-    bubble: 1 - ease(2.84, 3.07, time),
-    galleryTitle,
-    phone: 1 - (1 - clamp((time - 2.93) / (beats.deck - 2.93))) ** 2,
-    reveal: ease(2.57, 2.91, time),
-    progress: clamp((time - beats.deck) / (beats.review - beats.deck) * .88),
-    wipe: ease(beats.sweep, beats.end, time),
+    hero: 1 - ease(.045, .41, t),
+    fan: 1 - ease(.04, .55, t),
+    dock: ease(.16, beats.landing, t),
+    guide: ease(.57, beats.landing, t),
+    progress: clamp((t - beats.swipe) / (beats.review - beats.swipe) * .88),
   }
+}
+
+export function demoHeight(w: number, h: number, header: number, stacked: boolean) {
+  const space = h - header
+  return stacked ? Math.min(.68 * space, 1.45 * w) : Math.min(.80 * space, .63 * w)
 }

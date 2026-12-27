@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fffdfb" />
     <link rel="stylesheet" href="/src/home/home.css" />
     <link rel="icon" type="image/png" href="/app-icon.png" />
     <link rel="apple-touch-icon" href="/app-icon.png" />
@@ -49,37 +49,85 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="3D Fachina brush inside the memory globe. More space. More memories." />
+    <meta property="og:image:alt" content="Beach photos and the Fachina brush. Your photos, less clutter." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header class="bar">
-      <a href="#inicio" class="brand"><img width="40" height="40" src="/story/icon.webp" alt="" />Fachina</a>
-      <a class="install" data-store href="https://apps.apple.com/app/id6840192076" aria-label="Download Fachina on the App Store"><span>Download</span></a>
+      <div class="wrap">
+        <a href="#inicio" class="brand"><img width="44" height="44" src="/story/brand.webp" alt="" />Fachina</a>
+        <button class="menu" hidden type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+        <nav id="nav" aria-label="Main" hidden>
+          <a href="#como-funciona">How it works</a>
+          <a href="#recursos">Features</a>
+          <a href="#privacidade">Privacy</a>
+          <a href="#conquistas">Achievements</a>
+          <a href="#planos">Plans</a>
+        </nav>
+        <a class="install" data-store href="https://apps.apple.com/app/id6840192076" aria-label="Download Fachina for free on the App Store">
+          <svg width="17" height="20" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M16.15.6c.16 1.57-.55 3.12-1.42 4.16-.92 1.09-2.4 1.93-3.86 1.81-.2-1.5.55-3.09 1.41-4.04C13.22 1.46 14.87.66 16.15.6ZM21.9 9.4c-3.83 2.29-3.4 7.92.87 9.53-.54 1.57-1.31 2.98-2.32 4.46-1.24 1.8-2.44 3.58-4.46 3.61-1.94.03-2.56-1.15-4.79-1.15-2.2 0-2.9 1.12-4.74 1.2-1.95.08-3.41-2-4.58-3.71C-.47 19.82-1 13.56 1.14 10.12c1.42-2.26 3.67-3.48 5.84-3.5 1.96-.04 3.1 1.25 4.62 1.25 1.37 0 2.94-1.54 5.32-1.36 1.16.05 3.41.46 4.98 2.89Z"/></svg>
+          Get for free
+        </a>
+      </div>
     </header>
     <main id="inicio">
       <div class="opening">
+        <span class="marker" id="como-funciona"></span>
+        <span class="marker" id="experimentar"></span>
         <div class="stage">
-          <section class="intro" aria-labelledby="titulo">
+          <div class="aura"></div>
+          <section class="intro wrap" aria-labelledby="titulo">
             <div class="promise">
-              <h1 id="titulo">More space.<br />More memories.</h1>
-              <p>Organize your iPhone photos with a swipe.</p>
-              <a class="badge" data-store href="https://apps.apple.com/app/id6840192076">
-                <img src="/story/app-store-en.svg" width="156" height="52" alt="Download on the App Store" />
-              </a>
-            </div>
-            <div class="orb-space">
-              <div class="orb">
-                <img src="/story/brush.webp" alt="The 3D Fachina brush inside the memory globe." fetchpriority="high" width="1152" height="1152" />
+              <h1 id="titulo">Your photos,<br /><em>less clutter.
+                <svg aria-hidden="true" viewBox="0 0 425 36" preserveAspectRatio="none">
+                  <path d="M3 28C74 7 251-6 373 9Q454 22 405 27C292 13 135 16 5 34Q-3 34 3 28Z"/>
+                </svg></em>
+              </h1>
+              <p>Free up space on your iPhone with a swipe. Fachina finds duplicate photos and you choose what stays.</p>
+              <div class="actions">
+                <a class="badge" data-store href="https://apps.apple.com/app/id6840192076">
+                  <img src="/story/app-store-en.svg" width="168" height="56" alt="Download on the App Store" />
+                </a>
+                <a class="try" hidden href="#como-funciona">
+                  <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.9"/><path d="M11 9.9c0-1 .9-1.36 1.72-.85l6.18 4a1.1 1.1 0 0 1 0 1.9l-6.18 4c-.82.51-1.72.15-1.72-.85z" fill="currentColor"/></svg>
+                  See it in action
+                </a>
               </div>
             </div>
-            <a class="down" href="#como-funciona" aria-label="See how it works" hidden>
-              <svg width="22" height="13" viewBox="0 0 22 13" aria-hidden="true">
-                <path d="m2 2 9 9 9-9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
-              </svg>
-            </a>
+            <div class="studio">
+              <div class="scene">
+                <div class="prop print ocean"><img src="/story/beach.webp" alt="" /></div>
+                <div class="prop print rio"><img src="/story/sunset.webp" alt="" /></div>
+                <div class="prop heart"><i class="emoji"></i></div>
+                <div class="prop camera"><i class="emoji"></i></div>
+                <div class="prop bubbles"><i class="emoji"></i></div>
+                <div class="device">
+                  <div id="root">
+                    <div class="deck preview" aria-hidden="true">
+                      <div class="deck-frame">
+                        <div class="deck-top"><img src="/story/phone.webp" alt="" /></div>
+                        <div class="deck-bottom"><img src="/story/phone.webp" alt="" /></div>
+                      </div>
+                      <div class="deck-stack">
+                        <div class="deck-card" style="aspect-ratio: .8">
+                          <img src="/story/dog.webp" fetchpriority="high" alt="" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="prop brush">
+                  <img src="/story/broom.webp" alt="" />
+                  <canvas width="600" height="600" aria-hidden="true"></canvas>
+                </div>
+                <div class="prop glint"><i class="emoji"></i></div>
+              </div>
+            </div>
+            <div id="guide"></div>
           </section>
-          <div id="root"></div>
+          <a class="down" hidden href="#como-funciona" aria-label="Scroll to the demo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
       <div id="chapters"></div>
@@ -98,6 +146,7 @@
         <a href="/privacidade/#en">Privacy</a>
         <a href="/termos/#en">Terms of Use</a>
         <a href="/suporte/#en">Support</a>
+        <a href="/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
       </nav>
     </footer>
     <script type="module" src="/src/home/main.tsx"></script>

@@ -22,8 +22,11 @@
   inset: 0;
   overflow: hidden;
   background: linear-gradient(to right, #65636a .6%, #080808 .6% 99.4%, #65636a 99.4%);
-  box-shadow: 0 0 0 .55cqw #b0afb1, 0 0 0 1cqw #747376, 0 0 0 1.3cqw #e3e2e0,
-    0 12cqw 11cqw #0003, 0 1.5cqw 2cqw #0002;
+  box-shadow:
+    0 0 0 .38cqw #857f7b, 0 0 0 .6cqw #fffefb, 0 0 0 1cqw #88837d, 0 0 0 1.25cqw #454342,
+    calc((1 - var(--dock, 1)) * -1.25cqw) .45cqw 0 1.25cqw #908a85,
+    calc((1 - var(--dock, 1)) * -1.42cqw) .7cqw 0 1.32cqw #4b4948,
+    -.8cqw 2cqw 2cqw #40220726, -2cqw 9cqw 10cqw #65320e2e, -4cqw 17cqw 14cqw -2cqw #562b0b29;
 }
 .deck-frame::before {
   content: '';

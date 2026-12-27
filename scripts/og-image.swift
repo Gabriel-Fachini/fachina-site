@@ -8,26 +8,56 @@ func render(_ english: Bool) throws {
         samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
         bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    NSColor.black.setFill()
-    NSRect(x: 0, y: 0, width: 1200, height: 630).fill()
-    NSImage(contentsOfFile: "public/story/brush.webp")!.draw(in: NSRect(x: 599, y: 10, width: 607, height: 607))
+    NSGraphicsContext.current?.imageInterpolation = .high
+    let ink = NSColor(srgbRed: 0.11, green: 0.11, blue: 0.12, alpha: 1)
+    let orange = NSColor(srgbRed: 1, green: 0.39, blue: 0.07, alpha: 1)
+    let paper = NSColor(srgbRed: 1, green: 0.99, blue: 0.98, alpha: 1)
+    NSGradient(starting: paper, ending: NSColor(srgbRed: 1, green: 0.88, blue: 0.74, alpha: 1))!
+        .draw(in: NSRect(x: 0, y: 0, width: 1200, height: 630), angle: -16)
 
-    func label(_ value: String, x: CGFloat = 64, y: CGFloat, size: CGFloat, weight: NSFont.Weight, color: NSColor = .white) {
+    func label(_ value: String, x: CGFloat = 68, y: CGFloat, size: CGFloat, weight: NSFont.Weight, color: NSColor) {
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .kern: -size * 0.035
+            .font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .kern: -size * 0.026
         ]
         (value as NSString).draw(at: NSPoint(x: x, y: y), withAttributes: attributes)
     }
-    let tile = NSRect(x: 64, y: 476, width: 51, height: 51)
+
+    func photo(_ file: String, x: CGFloat, y: CGFloat, width: CGFloat, angle: CGFloat) {
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        let pose = NSAffineTransform()
+        pose.translateX(by: x, yBy: y)
+        pose.rotate(byDegrees: angle)
+        pose.concat()
+        let frame = NSRect(x: -width / 2, y: -width * 0.625, width: width, height: width * 1.25)
+        let shadow = NSShadow()
+        shadow.shadowBlurRadius = 28
+        shadow.shadowOffset = NSSize(width: 1, height: -12)
+        shadow.shadowColor = NSColor.brown.withAlphaComponent(0.34)
+        shadow.set()
+        NSColor.white.setFill()
+        NSBezierPath(roundedRect: frame.insetBy(dx: -7, dy: -7), xRadius: 34, yRadius: 34).fill()
+        NSBezierPath(roundedRect: frame, xRadius: 28, yRadius: 28).addClip()
+        NSImage(contentsOfFile: "public/story/" + file + ".webp")!.draw(in: frame)
+    }
+
+    let tile = NSRect(x: 68, y: 490, width: 56, height: 56)
     NSGraphicsContext.saveGraphicsState()
-    NSBezierPath(roundedRect: tile, xRadius: 12, yRadius: 12).addClip()
-    NSImage(contentsOfFile: "public/story/icon.webp")!.draw(in: tile)
+    NSBezierPath(roundedRect: tile, xRadius: 13, yRadius: 13).addClip()
+    NSImage(contentsOfFile: "public/story/brand.webp")!.draw(in: tile)
     NSGraphicsContext.restoreGraphicsState()
-    label("Fachina", x: 128, y: 482, size: 34, weight: .semibold)
-    label(english ? "More space." : "Mais espaço.", y: 321, size: 73, weight: .bold)
-    label(english ? "More memories." : "Mais memórias.", y: 246, size: 73, weight: .bold)
-    label(english ? "Organize your iPhone photos" : "Organize a galeria do iPhone", y: 172, size: 32, weight: .medium)
-    label(english ? "with a swipe." : "com um deslize.", y: 134, size: 32, weight: .medium)
+    label("Fachina", x: 140, y: 494, size: 38, weight: .bold, color: ink)
+    let headline: CGFloat = english ? 85 : 92
+    label(english ? "Your photos," : "Sua galeria,", y: 316, size: headline, weight: .bold, color: ink)
+    label(english ? "less clutter." : "mais leve.", y: 222, size: headline, weight: .bold, color: orange)
+    label(english ? "Free up space on your iPhone" : "Libere espaço no seu iPhone", y: 130, size: 33, weight: .medium, color: ink)
+    label(english ? "with a swipe." : "com um deslize.", y: 90, size: 33, weight: .medium, color: ink)
+    photo("sunset", x: 761, y: 374, width: 220, angle: 14)
+    photo("beach", x: 1024, y: 289, width: 218, angle: -18)
+    photo("dog", x: 893, y: 335, width: 298, angle: -7)
+    NSImage(contentsOfFile: "public/story/broom.webp")!.draw(in: NSRect(x: 540, y: 3, width: 347, height: 347))
+    label("❤️", x: 1050, y: 452, size: 70, weight: .medium, color: ink)
+    label("✨", x: 754, y: 82, size: 54, weight: .medium, color: ink)
     NSGraphicsContext.current = nil
     let name = english ? "og-en.jpg" : "og-image.jpg"
     let jpeg = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9])!

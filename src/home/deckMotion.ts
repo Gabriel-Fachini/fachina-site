@@ -1,8 +1,8 @@
 export const cards = [
-  { id: 'blur', description: 'Paisagem desfocada', direction: -1, ratio: '1.12' },
   { id: 'dog', description: 'Cachorro na praia', direction: 1, ratio: '0.8' },
-  { id: 'print', description: 'Comprovante fictício', direction: -1, ratio: '0.706' },
+  { id: 'blur', description: 'Paisagem desfocada', direction: -1, ratio: '1.12' },
   { id: 'sunset', description: 'Pôr do sol', direction: 1, ratio: '0.8' },
+  { id: 'print', description: 'Comprovante fictício', direction: -1, ratio: '0.706' },
 ] as const
 
 export type Direction = -1 | 1

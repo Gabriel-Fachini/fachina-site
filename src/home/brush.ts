@@ -42,10 +42,6 @@ export async function loadBrush(
   gl: WebGL2RenderingContext,
   signal: AbortSignal,
 ): Promise<((pose: BrushPose) => void) | null> {
-  return prepareBrush(gl, signal, false)
-}
-
-async function prepareBrush(gl: WebGL2RenderingContext, signal: AbortSignal, anchorTips: boolean) {
   if (signal.aborted || typeof DecompressionStream === 'undefined') return null
   let mesh: ArrayBuffer
   try {
@@ -97,10 +93,9 @@ async function prepareBrush(gl: WebGL2RenderingContext, signal: AbortSignal, anc
   const placement = gl.getUniformLocation(program, 'placement')
   const turn = gl.getUniformLocation(program, 'turn')
   const bend = gl.getUniformLocation(program, 'bend')
-  const tips = gl.getUniformLocation(program, 'anchorTips')
   signal.addEventListener('abort', release, { once: true })
 
-  return (pose: BrushPose, height = pose.frame) => {
+  return (pose: BrushPose) => {
     if (signal.aborted || gl.isContextLost() || pose.size <= 0) return
     gl.useProgram(program)
     gl.bindVertexArray(vao)
@@ -108,43 +103,11 @@ async function prepareBrush(gl: WebGL2RenderingContext, signal: AbortSignal, anc
     gl.depthFunc(gl.LESS)
     gl.depthMask(true)
     gl.disable(gl.CULL_FACE)
-    gl.uniform1i(tips, anchorTips ? 1 : 0)
-    gl.uniform2f(frame, pose.frame, height)
+    gl.uniform2f(frame, pose.frame, pose.frame)
     gl.uniform3f(placement, pose.x, pose.y, pose.size / 1.811)
     gl.uniformMatrix3fv(turn, false, rotation(pose.yaw, pose.pitch, pose.roll))
     gl.uniform2f(bend, pose.bend, pose.twist)
     gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0)
     gl.bindVertexArray(null)
-  }
-}
-
-/** The sweep keeps the center of the bristle tips on the wipe as the handle tilts. */
-export async function makeBrush(
-  canvas: HTMLCanvasElement,
-  signal: AbortSignal,
-): Promise<((p: number) => void) | null> {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true })
-  if (!gl) return null
-  const draw = await prepareBrush(gl, signal, true)
-  if (!draw) return null
-
-  return (p) => {
-    if (signal.aborted || gl.isContextLost()) return
-    const { width, height } = canvas
-    gl.viewport(0, 0, width, height)
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-    if (p <= 0 || p >= 1) return
-    const pressure = Math.sin(Math.PI * p)
-    draw({
-      frame: width,
-      x: width * (1.5 - 2*p),
-      y: height * .59,
-      size: .76 * Math.min(height, width * 1.65),
-      yaw: .48 - p,
-      pitch: -.14,
-      roll: -.08 - .28 * pressure,
-      bend: .08 + .27 * pressure,
-      twist: .22 * pressure,
-    }, height)
   }
 }

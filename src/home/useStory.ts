@@ -1,116 +1,132 @@
 import { useLayoutEffect, useState } from 'react'
-import { beats, clamp, ease, storyAt } from './timeline'
-import { cameraAt } from './camera'
+import { beats, clamp, demoHeight, storyAt } from './timeline'
+import { loadBrush, type BrushPose } from './brush'
 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)')
-const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
-const constrained = connection?.saveData || /2g/.test(connection?.effectiveType ?? '')
-const shouldSimplify = () => quiet.matches || !!constrained
-const root = document.querySelector<HTMLElement>('.opening')!
-const intro = root.querySelector<HTMLElement>('.intro')!
-const down = root.querySelector<HTMLAnchorElement>('.down')!
-const orb = root.querySelector<HTMLElement>('.orb')!
-const copy = root.querySelector<HTMLElement>('.promise')!
+const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
 
-const space = orb.parentElement!
-const stage = root.querySelector<HTMLElement>('.stage')!
-function frameSize() {
-  const frame = stage.getBoundingClientRect()
-  const slot = space.getBoundingClientRect()
-  const heading = document.querySelector<HTMLElement>('#question')!
-  return {
-    width: frame.width, height: frame.height, side: orb.offsetWidth,
-    x: slot.left - frame.left + slot.width / 2,
-    y: slot.top - frame.top + slot.height / 2,
-    headingBottom: heading.offsetTop + heading.offsetHeight, introTop: intro.offsetTop,
+// Only redraw the brush while its pose changes. CSS handles the flight of the
+// surrounding prints. The transparent onboarding image stays until the first draw.
+function brushRenderer(signal: AbortSignal) {
+  const canvas = document.querySelector<HTMLCanvasElement>('.brush canvas')!
+  const handle = canvas.parentElement!
+  let draw: ((pose: BrushPose) => void) | null = null
+  let last: BrushPose
+  const paint = () => {
+    if (!draw || !last || signal.aborted || !gl || gl.isContextLost()) return
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+    draw(last)
+    handle.classList.add('rendered')
+  }
+  const gl = network?.saveData ? null : canvas.getContext('webgl2', { antialias: true, alpha: true })
+  if (gl) {
+    const reset = () => handle.classList.remove('rendered')
+    canvas.addEventListener('webglcontextlost', reset, { signal })
+    signal.addEventListener('abort', reset, { once: true })
+    loadBrush(gl, signal).then(fn => { draw = fn; paint() }).catch(reset)
+  }
+  return (sweep: number, x: number, y: number) => {
+    const flex = Math.sin(Math.PI * sweep)
+    last = {
+      frame: 1, x: .535, y: .483, size: .89,
+      yaw: -.28 + .87 * x + 5.75 * sweep,
+      roll: -.43 - .18 * x + .22 * flex,
+      pitch: -.15 + .36 * y,
+      bend: -.018 - .19 * flex, twist: .27 * flex,
+    }
+    paint()
   }
 }
 
-function updateIntro(time: number, frame: ReturnType<typeof frameSize>) {
-  const pose = storyAt(time)
-  intro.style.visibility = pose.bubble ? 'visible' : 'hidden'
-  intro.inert = pose.title < .35
-  copy.style.opacity = String(pose.title)
-  copy.style.transform = 'scale(' + (.95 + .05 * pose.title) + ')'
-  down.style.opacity = String(.88 * pose.title)
-  orb.style.opacity = String(pose.bubble)
-  const mask = ease(.83, 1.1, time)
-  const edge = (frame.headingBottom - frame.introTop + 3) * mask
-  intro.style.maskImage = mask ? 'linear-gradient(transparent ' + edge + 'px, black ' + (edge + 42) + 'px)' : ''
-  const { x, y, size, land } = cameraAt(time, frame)
-  const tx = 'calc(' + (x * (1 - land) - frame.x) + 'px + var(--px,50vw) * ' + land + ')'
-  const ty = 'calc(' + (y * (1 - land) - frame.y) + 'px + var(--py,50svh) * ' + land + ')'
-  const scale = size / Math.max(1, frame.side) * (1 - .14 * land)
-  orb.style.transform = 'translate3d(' + tx + ',' + ty + ',0) scale(' + scale + ')'
-  // Browsers without WebGL show the stills one at a time.
-  orb.style.setProperty('--first', String(time < .89 ? 1 - .8 * ease(.72, .89, time) : 0))
-  orb.style.setProperty('--second', String(time >= .89 && time < 2.93 ? .2 + .8 * ease(.89, 1.08, time) : 0))
-}
-
 export function useStory() {
-  const [simple, setSimple] = useState(shouldSimplify)
-  const [time, setTime] = useState(0)
-  const [ready, setReady] = useState(0)
-
+  const [simple, setSimple] = useState(quiet.matches)
+  const [progress, setProgress] = useState(0)
   useLayoutEffect(() => {
-    const change = () => setSimple(shouldSimplify())
-    quiet.addEventListener('change', change)
-    return () => quiet.removeEventListener('change', change)
+    const update = () => setSimple(quiet.matches)
+    quiet.addEventListener('change', update)
+    return () => quiet.removeEventListener('change', update)
   }, [])
 
   useLayoutEffect(() => {
-    root.classList.toggle('simple', simple)
-    root.classList.toggle('motion', !simple)
-    down.href = simple ? '#simple-gallery' : '#como-funciona'
-    down.hidden = false
-    if (simple) {
-      updateIntro(0, frameSize())
-      return
+    const opening = document.querySelector<HTMLElement>('.opening')!
+    const stage = opening.querySelector<HTMLElement>('.stage')!
+    const bar = document.querySelector<HTMLElement>('.bar')!
+    const studio = opening.querySelector<HTMLElement>('.studio')!
+    const track = opening.querySelector<HTMLElement>('.marker')!
+    const device = opening.querySelector<HTMLElement>('.device')!
+    const promise = opening.querySelector<HTMLElement>('.promise')!
+    const hints = opening.querySelector<HTMLElement>('#guide')!
+    const down = opening.querySelector<HTMLElement>('.down')!
+    const controller = new AbortController()
+    const signal = controller.signal
+    const render = simple ? null : brushRenderer(signal)
+    let frame = 0
+    let height = 1, dx = 0, dy = 0, scale = 1
+    let x = 0, y = 0, targetX = 0, targetY = 0
+    const style = opening.style
+    opening.classList.toggle('simple', simple)
+    function measure() {
+      const bounds = studio.getBoundingClientRect()
+      // Browser bars may change the visible frame, never the scroll timeline.
+      height = track.offsetHeight
+      const visible = stage.offsetHeight
+      const w = stage.clientWidth
+      const top = bar.offsetHeight
+      const stacked = studio.offsetLeft === 0
+      dx = w / 2 - (bounds.left + bounds.width / 2)
+      dy = top + (visible - top) * (stacked ? .47 : .456) - (studio.offsetTop + bounds.height / 2)
+      scale = demoHeight(w, visible, top, stacked) / Math.max(1, device.offsetHeight)
+      style.setProperty('--landing', (simple ? visible : beats.landing * height) + 'px')
+      style.setProperty('--track', (simple ? 0 : beats.end) * height + 'px')
+      schedule()
     }
-
-    const measure = root.querySelector<HTMLElement>('.scroll-marker')!
-    let frame = frameSize()
-    let distance = 0
-    let last = -1
-    let raf = 0
-    const draw = () => {
-      raf = 0
-      const now = clamp(-root.getBoundingClientRect().top / distance) * beats.end
-      if (last === now) return
-      last = now
-      if (now < 3.42 || intro.style.visibility !== 'hidden') updateIntro(now, frame)
-      setTime(now)
-      if (now > 0) setReady(previous => Math.max(previous, now > 4.7 ? 3 : now > 1.1 ? 2 : 1))
+    function paint() {
+      frame = 0
+      const t = simple ? 0 : window.scrollY / height
+      const { hero, fan, guide, dock, progress } = storyAt(t)
+      bar.classList.toggle('scrolled', window.scrollY > 12)
+      promise.inert = down.inert = hero < .1
+      hints.inert = guide < .5
+      for (const [name, value] of Object.entries({ hero, fan, guide, dock })) {
+        style.setProperty('--' + name, String(value))
+      }
+      style.setProperty('--shift-x', dx * dock + 'px')
+      style.setProperty('--shift-y', dy * dock + 'px')
+      style.setProperty('--zoom', String(1 + (scale - 1) * dock))
+      setProgress(progress)
+      if (fan > 0 && render) {
+        x += (targetX - x) * .14
+        y += (targetY - y) * .14
+        style.setProperty('--mx', String(x))
+        style.setProperty('--my', String(y))
+        render(1 - fan, x, y)
+        if (Math.max(Math.abs(x - targetX), Math.abs(y - targetY)) > .002) schedule()
+      }
     }
-    const scroll = () => {
-      if (!raf) raf = requestAnimationFrame(draw)
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint)
     }
-    const resize = () => {
-      frame = frameSize()
-      last = -1
-      const unit = Math.max(420, measure.offsetHeight)
-      distance = unit * beats.end
-      root.style.setProperty('--run', distance + 'px')
-      root.style.setProperty('--gallery-at', unit * beats.gallery + 'px')
-      root.style.setProperty('--deck-at', unit * beats.deck + 'px')
-      draw()
-    }
-    resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(measure)
+    const observer = new ResizeObserver(measure)
+    observer.observe(studio)
+    observer.observe(track)
     observer.observe(stage)
-    observer.observe(space)
-    window.addEventListener('scroll', scroll, { passive: true })
-    window.addEventListener('pageshow', resize)
-    document.addEventListener('visibilitychange', resize)
+    if (!simple && matchMedia('(hover:hover)').matches) {
+      stage.addEventListener('pointermove', event => {
+        if (event.buttons || event.pointerType !== 'mouse' || window.scrollY > height * .55) return
+        targetX = clamp(event.clientX / window.innerWidth) * 2 - 1
+        targetY = clamp(event.clientY / height) * 2 - 1
+        schedule()
+      }, { signal })
+      stage.addEventListener('pointerleave', () => { targetX = targetY = 0; schedule() }, { signal })
+    }
+    window.addEventListener('scroll', schedule, { passive: true, signal })
+    measure()
     return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', scroll)
-      window.removeEventListener('pageshow', resize)
-      document.removeEventListener('visibilitychange', resize)
       observer.disconnect()
+      controller.abort()
+      cancelAnimationFrame(frame)
     }
   }, [simple])
-
-  return { time: simple ? 0 : time, simple, ready }
+  return { progress, simple }
 }

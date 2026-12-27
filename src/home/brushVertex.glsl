@@ -10,7 +10,6 @@ uniform mat3 turn;
 uniform vec2 frame;
 uniform vec3 placement;
 uniform vec2 bend;
-uniform bool anchorTips;
 
 out vec3 world;
 out vec3 facing;
@@ -49,7 +48,6 @@ void main() {
     vec3 pivot = vec3(0., 0., .19);
     world = rotate(q - pivot);
     vec2 point = project(world);
-    if (anchorTips) point -= project(rotate(deform(vec3(-.155, 0., -.72)) - pivot));
     point = placement.xy + point * placement.z;
     float w = 1. - world.z * .09;
     gl_Position = vec4((point / frame * 2. - 1.) * vec2(1., -1.), -world.z * .12, 1.) * w;

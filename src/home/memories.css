@@ -1,167 +1,112 @@
 .memories {
-  position: relative;
-  overflow: clip;
-  color: #fff;
-  background: #000;
-  text-align: center;
-}
-.memories section { position: relative; isolation: isolate }
-.memory-inner {
-  min-height: 100svh;
-  padding-block: calc(var(--ceiling) + 3.5svh) max(7svh, var(--safe-b));
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-content: space-evenly;
-  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
 }
-.memory-title, .memory-description { padding-inline: var(--gutter) }
-.memory-title p {
-  color: #ff9d55;
-  font-size: clamp(1.05rem, 4.65vw, 1.375rem);
-  font-weight: 635;
-  margin-bottom: .8em;
-}
-.memories h2 { font-size: clamp(1.9rem, min(11.25vw, 5.6svh), 4.6rem) }
-.memory-description {
-  max-width: calc(16.7em + 2 * var(--gutter));
-  color: #d6d6dd;
-  font-size: clamp(1rem, min(4.65vw, 2.4svh), 1.45rem);
-  font-weight: 500;
-  line-height: 1.29;
-  text-wrap: balance;
-}
-.memory-description strong {
-  display: block;
-  margin-bottom: .4em;
-  color: #ffab5e;
-  font-size: 1.38em;
-  letter-spacing: -.035em;
-}
-.memory-globe {
+.tile {
   position: relative;
-  aspect-ratio: 1;
-  width: min(112vw, 52svh, 42rem);
-  margin-left: 2%;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  border-radius: 50%;
-  user-select: none;
-}
-.memory-globe img, .medal-front { width: 100%; height: 100%; pointer-events: none }
-.memory-globe img, .memory-globe span { position: absolute; inset: 0 }
-/* Keep the film and contact reflection stationary while the photos spin inside. */
-.memory-window {
-  mask-image: radial-gradient(circle closest-side at 49.1% 46%, black 76%, transparent 82%);
-}
-.memory-window span, .memory-window img { transform-origin: 49.1% 46% }
-.memory-window img { transform: rotate(var(--drift, 0deg)) }
-.memory-globe:focus-visible { outline: none }
-.memory-globe:focus-visible::after {
-  content: '';
-  position: absolute;
-  inset: 6% 11% 14% 9%;
-  border-radius: 50%;
-  outline: 3px solid #56afff;
-}
-.medal-halo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  object-fit: cover;
-  opacity: .64;
-  transform: rotate(180deg);
-  mask-image: linear-gradient(transparent, black 24% 55%, transparent 93%);
-}
-.medal-studio {
-  position: relative;
-  width: min(81vw, 39svh, 31rem);
-  aspect-ratio: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: var(--radius);
+  padding: clamp(34px, 4.3vw, 70px) 4% 3%;
+  overflow: clip;
   container-type: inline-size;
-  perspective: 900px;
 }
-.medal-studio::after {
-  content: '';
+.tile .description { font-size: clamp(16px, 3.75cqw, 21px); max-width: 21em; margin: .8em auto 1.2em; text-wrap: balance; color: #454549 }
+.day { background: linear-gradient(155deg, #f0f9ff, #d5eafe) }
+.private { background: linear-gradient(143deg, #edf9f0, #c9f3de) }
+.tile button { display: block; position: relative; aspect-ratio: 1.72; width: 100%; margin-top: auto; border-radius: 14%; -webkit-user-select: none; user-select: none }
+.tile img { width: 100%; height: 100%; pointer-events: none; object-fit: cover }
+.snapshot {
+  --land: calc(1 - var(--enter));
+  display: block;
   position: absolute;
-  inset: 99% 0 -18%;
-  background: radial-gradient(ellipse 47% 10%, #ffedc288, #fe8418aa 24%, #ec640126 62%, transparent 90%);
+  top: 11%;
+  left: 26%;
+  width: 48%;
+  aspect-ratio: 1.25;
+  padding: 1.2%;
+  background: white;
+  border-radius: 12% / 15%;
+  box-shadow: 0 2cqw 5cqw -1.25cqw #002c582b, 0 .4cqw 1cqw #002c5814;
+  transition: translate .55s cubic-bezier(.25,.82,.28,1.13), rotate .55s, scale .55s, z-index .32s;
+  transform: translateY(calc(var(--land) * 24%));
 }
-.medal-coin {
+.snapshot img { border-radius: 10% / 13% }
+.snapshot[data-layer="0"] { z-index: 3; rotate: -4deg }
+.snapshot[data-layer="1"] { z-index: 2; translate: 31% 8%; rotate: 13deg; scale: .86 }
+.snapshot[data-layer="2"] { z-index: 1; translate: -33% 6%; rotate: -17deg; scale: .82 }
+.album {
+  transform: perspective(900px) rotateX(calc((var(--enter) - 1) * 40deg)) rotateZ(calc(var(--travel) * 16deg));
+}
+.year {
   position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateZ(8deg) rotateY(calc(-22deg + var(--turn, 0deg)));
+  top: 67%; left: 54%;
+  z-index: 4;
+  display: block;
+  padding: .55em 1em;
+  font-size: clamp(14px, 3.5cqw, 21px);
+  line-height: 1.1;
+  font-weight: 630;
+  color: #16202d;
+  border-radius: 4em;
+  background: #ffffffe0;
+  box-shadow: inset 0 0 0 1.5px #fffd, 0 5px 18px #00346829;
+  backdrop-filter: blur(18px) saturate(165%);
+  rotate: 8deg;
 }
-.medal-front, .medal-back {
+.tile .emoji { position: absolute; z-index: 4; width: 17%; scale: var(--enter); transition: rotate .25s }
+.sun { top: 4%; left: 11%; --col: 60%; --row: 0%; rotate: -12deg }
+
+.private-demo { display: grid !important; place-items: center; position: relative }
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1cqw;
   position: absolute;
-  inset: 0;
-  transform: translateZ(3cqw);
-  backface-visibility: hidden;
+  width: 60%;
+  top: 3%; left: 20%;
+  padding: 1.4cqw;
+  background: #ffffffca;
+  box-shadow: 0 .5cqw 1cqw #154a220b, 0 3cqw 5cqw -2cqw #20543540;
+  border-radius: 5cqw;
+  rotate: calc(5deg - var(--travel) * 19deg);
+  scale: calc(.8 + var(--enter) * .2);
 }
-.medal-back {
-  transform: rotateY(180deg) translateZ(3cqw);
-  background: radial-gradient(circle closest-side, #0001 62%, #61260177 63%, #ffe6bc 64%, #0000 65%),
-    linear-gradient(135deg, #632a09 6%, #ffc988 27%, #a04a17 48%, #fbba7a 82%, #6b2603);
-  /* Follow the enamel's outline only once that lazy image has loaded. */
-  mask: var(--enamel, linear-gradient(transparent,transparent)) center / contain no-repeat;
-}
-.medal-back::before {
-  content: '';
+.tile .mosaic img { aspect-ratio: 1; border-radius: 21%; transition: filter .4s; min-width: 0; filter: none }
+[aria-pressed="true"] .mosaic img { filter: blur(1.4cqw) }
+.eye {
+  display: grid;
+  place-items: center;
+  background: #ffffffeb;
+  box-shadow: 0 5px 16px #05261723, inset 0 1px 2px white;
+  width: max(44px, 14cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
   position: absolute;
-  inset: 30%;
-  background: linear-gradient(#ffc985, #853b0f);
-  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  top: 39%; left: 50%;
+  translate: -50% -50%;
+  transition: transform .42s cubic-bezier(.2,.7,.24,1.1);
 }
-/* Six sides between the enamel and bronze faces, including beveled corners. */
-.medal-edge { position: absolute; inset: 0; transform-style: preserve-3d }
-.medal-edge::before, .medal-edge::after, .medal-edge i {
-  content: '';
-  position: absolute;
-  inset: 32.8% 47%;
-  transform: translateX(39.35cqw) rotateY(90deg);
-  background: linear-gradient(90deg, #ffcca2, #9b4b22 14%, #7d3a14 72%, #e89858);
+.eye svg { width: 50%; height: auto }
+.private-demo[aria-pressed="false"] .eye { transform: translate(194%, 132%) scale(.83) }
+.private a {
+  display: flex; gap: 7px; align-items: center; justify-content: center;
+  color: #135438; min-height: 44px;
+  margin: max(-54px,-9cqw) auto 0; z-index: 1;
+  font-size: clamp(15px, 3.5cqw, 19px); font-weight: 570;
 }
-.medal-edge::after, .medal-edge i {
-  inset-block: 47.2%;
-  transform: translate(38.65cqw, 19.58cqw) rotateZ(15deg) rotateY(90deg);
-  background: linear-gradient(#8c471a, #ffc994);
+.private a:hover { text-decoration: underline }
+@media(hover: hover) {
+  .album:hover .snapshot[data-layer="0"] { translate: 0 -5%; rotate: -7deg }
+  .tile button:hover .emoji { rotate: 18deg }
 }
-.medal-edge i {
-  transform: translate(38.65cqw, -19.58cqw) rotateZ(-15deg) rotateY(90deg);
-  background: linear-gradient(#ffc994, #8c471a);
-}
-@media (min-width: 760px) and (min-aspect-ratio: 11/10), (min-aspect-ratio: 7/5) {
-  .memory-inner {
-    width: min(82rem, calc(100% - 2 * var(--gutter)));
-    margin-inline: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr 1fr;
-    align-items: center;
-    text-align: left;
-    gap: clamp(1rem, 3svh, 2rem) 4vw;
-  }
-  .memory-title, .memory-description { padding: 0; justify-self: start }
-  .memory-title { align-self: end }
-  .memories h2 { font-size: clamp(1.6rem, 5.5vw, 5.3rem) }
-  .memory-description {
-    align-self: start;
-    font-size: clamp(1rem, min(1.94vw, 3.8svh), 1.6rem);
-    max-width: 19em;
-  }
-  .memory-globe { width: min(118%, 78svh); grid-area: 1 / 2 / 3 }
-  .medal-studio { width: min(88%, 62svh); grid-area: 1 / 1 / 3 }
-  .medal-halo {
-    width: 78%;
-    left: -11%;
-    transform: none;
-    mask-image: radial-gradient(ellipse closest-side, black 40%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .memory-window img { transform: none }
-  .medal-coin { transform: rotateZ(8deg) rotateY(-22deg) }
+@media(max-width: 800px) {
+  .memories { grid-template-columns: 1fr }
+  .tile { padding: 40px 6% 4% }
+  .tile .description { margin-bottom: .95em }
+  .tile button { max-width: 440px }
 }

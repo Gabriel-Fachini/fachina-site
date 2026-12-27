@@ -2,12 +2,10 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { NearImage } from './NearImage'
 import { href } from '../config'
 import { cards, cardPose, dragDecision, readDeck, type Direction } from './deckMotion'
-import './deck.css'
 
 type Props = {
   en?: boolean
   progress: number
-  active: boolean
   onLight: (amount: number) => void
   onManual: (index: number | null) => void
 }
@@ -67,7 +65,7 @@ function Review({ choices, change, reset, entering, en }: {
   )
 }
 
-export function Deck({ progress, active, onLight, onManual, en = false }: Props) {
+export function Deck({ progress, onLight, onManual, en = false }: Props) {
   const [manual, setManual] = useState<Session | null>(null)
   const [offset, setOffset] = useState<number | null>(null)
   const phone = useRef<HTMLDivElement>(null)
@@ -82,7 +80,7 @@ export function Deck({ progress, active, onLight, onManual, en = false }: Props)
   const preview = !manual && index === cards.length - 1 && emerge > .53
 
   // Give the timeline back to the page on deliberate scroll, never by timeout.
-  if (manual && (!active || Math.abs(progress - manual.at) > 0.045)) {
+  if (manual && Math.abs(progress - manual.at) > 0.065) {
     setOffset(null)
     setManual(null)
   }
@@ -114,14 +112,14 @@ export function Deck({ progress, active, onLight, onManual, en = false }: Props)
     setOffset(null)
   }
   const choose = (direction: Direction) => {
-    if (active && current) update([...choices, direction])
+    if (current) update([...choices, direction])
   }
   const undo = () => update(choices.slice(0, -1))
   const reset = () => update([])
   const change = (i: number) => update(choices.map((d, j) => i === j ? (d > 0 ? -1 : 1) : d))
 
   function start(event: PointerEvent<HTMLDivElement>) {
-    if (!active || !current || !event.isPrimary || event.button !== 0) return
+    if (!current || !event.isPrimary || event.button !== 0) return
     const box = event.currentTarget
     drag.current = {
       pointer: event.pointerId, x: event.clientX, y: event.clientY,
@@ -149,7 +147,7 @@ export function Deck({ progress, active, onLight, onManual, en = false }: Props)
     setOffset(null)
   }
   function key(event: KeyboardEvent<HTMLDivElement>) {
-    if (!active || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key === 'ArrowLeft' && current) choose(-1)
     else if (event.key === 'ArrowRight' && current) choose(1)
     else if (event.key === 'Backspace' && index) undo()
@@ -160,7 +158,7 @@ export function Deck({ progress, active, onLight, onManual, en = false }: Props)
 
   return (
     <div className="deck" ref={phone} role="group" aria-label={en ? 'Demo with sample photos' : 'Demonstração com fotos de exemplo'}
-      tabIndex={active ? 0 : -1} inert={!active} onKeyDown={key}
+      tabIndex={0} onKeyDown={key}
       data-manual={manual !== null || undefined} data-dragging={offset !== null || undefined}>
       <div className="deck-frame" aria-hidden="true">
         <div className="deck-top"><img src={image('phone')} alt="" /></div>
@@ -189,7 +187,8 @@ export function Deck({ progress, active, onLight, onManual, en = false }: Props)
               transform: next ? `scale(${.84 + emerge * .16})` : transform,
               boxShadow: `0 16px 28px rgb(0 0 0 / ${0.22 * lift})`,
             }}>
-              <NearImage src={image(id)} alt="" draggable={false} />
+              {i === 0 ? <img src={image(id)} alt="" draggable={false} /> :
+                <NearImage src={image(id)} alt="" draggable={false} />}
               <span className="deck-mark" data-keep={dx > 0} style={{ opacity: lift }}><Mark keep={dx > 0} /></span>
             </div>
           )

@@ -1,155 +1,121 @@
-.plans, .invitation {
-  --warm: #ff974e;
-  --edges: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
-  position: relative;
-  background: #000;
-  color: #fff;
-  min-height: 100svh;
-  isolation: isolate;
-}
-
 .plans {
-  display: grid;
-  align-items: center;
-  padding: calc(var(--ceiling) + 2rem) max(var(--edges), 7.15vw) 4rem;
-  text-align: left;
-  background: radial-gradient(ellipse 80% 36% at 115% 64%, #3c1908, transparent 98%), #000;
+  max-width: 1110px;
+  padding-block: clamp(90px,10vw,158px) 70px;
 }
-.plans-inner, .invitation-inner { margin-inline: auto; width: 100% }
-.plans-inner { max-width: 33rem }
-.plans-title { position: relative; margin-bottom: clamp(2.5rem, 7.5svh, 5rem) }
-.plans-title img {
-  width: min(44%, 14rem);
-  height: auto;
-  position: absolute;
-  top: -27%;
-  right: -7%;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-.plans-title h2 {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(2.65rem, 13.6vw, 5.3rem);
-  font-weight: 750;
-  line-height: .99;
-  letter-spacing: -.05em;
-}
-.plans-title span, .plans-pro, .plans-download, .invitation-copy span { color: var(--warm) }
-.plans-details h3 {
-  margin: 0 0 .45em;
-  font-size: clamp(1.65rem, 7.45vw, 2.25rem);
-  font-weight: 690;
-  line-height: 1.1;
-  letter-spacing: -.035em;
-}
-.plans-details .plans-pro {
-  border-top: 1px solid #fff3;
-  margin-top: clamp(1.75rem, 4.4svh, 3rem);
-  padding-top: clamp(1.75rem, 4svh, 3rem);
-}
-.plans-details p {
-  font-size: clamp(1.05rem, 4.66vw, 1.3125rem);
-  color: #c4c4ca;
-  font-weight: 460;
-  line-height: 1.34;
-  text-wrap: pretty;
-}
-.plans-details .plans-prices {
-  display: flex;
-  gap: .5rem clamp(.6rem, 3.5vw, 1.25rem);
-  flex-wrap: wrap;
-  align-items: baseline;
-  margin-top: clamp(1.5rem, 3.8svh, 2rem);
-  color: #aaaab0;
-  font-size: .9375rem;
-}
-.plans-prices strong {
-  font-size: clamp(1.17rem, 6vw, 1.8rem);
-  line-height: 1.1;
-  font-weight: 660;
-  color: white;
-  letter-spacing: -.04em;
-  white-space: nowrap;
-}
-.plans-prices span { color: #c2c2c9; font-size: .68em; font-weight: 480 }
-.plans-details .plans-note { font-size: .9375rem; color: #a8a8ad; margin-top: 1rem }
-.plans-download {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: .22em;
-  font-size: 1.1rem;
-  font-weight: 605;
-  margin-top: clamp(1.25rem, 4svh, 2.5rem);
-}
-.plans-download:hover, .invitation-footer a:hover { text-decoration: underline; text-underline-offset: .25em }
-
-.invitation {
+.plans h2 { text-align: center; margin-bottom: .85em }
+.options { display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr }
+.plan {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  text-align: center;
-  justify-content: space-between;
-  padding-top: calc(var(--safe-t) + clamp(2.5rem, 6.2svh, 4.5rem));
+  background: #f5f5f7;
+  padding: clamp(24px, 3.5vw, 54px);
+  border-radius: var(--radius);
+  transform: translateY(calc((1 - var(--enter)) * 48px));
 }
-.invitation-inner { flex: 1; display: grid; justify-items: center; align-content: center; padding-bottom: 3.5rem }
-.invitation-art { position: relative; width: min(100%, 52svh, 36rem); aspect-ratio: 1 }
-.invitation-art > :first-child { width: 100%; height: 100% }
-.invitation-copy { position: relative; padding-inline: var(--edges); margin-top: max(-2.25rem, -6.4vw) }
-.invitation-copy h2 { font-size: clamp(2rem, 11vw, 4.4rem); line-height: 1.01 }
-.invitation-badge {
-  display: block;
-  width: fit-content;
-  border-radius: 9px;
-  margin: clamp(1.6rem, 3.4svh, 2.25rem) auto 1rem;
+.plan.pro {
+  background: linear-gradient(145deg, #fff8ef, #ffe4ca);
+  transform: translateY(calc((1 - var(--enter)) * 100px));
 }
-.invitation-badge img { height: clamp(48px, 6.4svh, 68px); width: auto }
-.invitation-copy p { font-size: clamp(.875rem, 4vw, 1.125rem); color: #d2d2d7; text-wrap: balance }
+.plan h3 { font-size: clamp(20px, 5.8cqw, 27px); letter-spacing: -.03em; margin-bottom: 1em; font-weight: 625 }
+.pro h3 { color: #b54100 }
+.price-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.price { font-size: clamp(32px, 10cqw, 50px); line-height: 1.1; font-weight: 705; letter-spacing: -.045em }
+.price span { display: inline-block; animation: rise-in .3s both }
+.price small { font-size: .48em; color: #72472d; font-weight: 500; letter-spacing: -.015em }
+.period { position: relative; display: flex; background: #80441814; padding: 3px; border-radius: 40px; isolation: isolate }
+.period button { font-size: 14px; font-weight: 610; letter-spacing: -.01em; width: 5.1em; height: 38px; border-radius: 2em; color: #714222 }
+.period button[aria-pressed="true"] { color: #181716 }
+.period::before {
+  position: absolute;
+  content: "";
+  inset: 3px 50% 3px 3px;
+  z-index: -1;
+  background: #fffcf8;
+  box-shadow: 0 1px 3px #5d2c1433;
+  border-radius: inherit;
+  transition: transform .3s cubic-bezier(.23,.82,.3,1.12);
+}
+.period[data-yearly="true"]::before { transform: translateX(100%) }
+.plan ul {
+  list-style: none;
+  padding: 1.65em 0 0;
+  border-top: 1px solid #1307011c;
+  margin: 1.65em 0 2em;
+  display: grid;
+  gap: .85em;
+  font-size: clamp(16px, 4.7cqw, 19px);
+  line-height: 1.32;
+  color: #363638;
+}
+.plan li { display: flex; align-items: flex-start; gap: .55em }
+.plan li svg { width: 1.12em; height: 1.12em; margin-top: .11em; flex: none }
+.pro li svg { color: #c84e0b }
+.plan p { max-width: 26em; margin: auto 0 0; font-size: 15px; color: #644a3c; line-height: 1.4 }
+.plan .install { margin: auto 0 0; align-self: flex-start; padding-inline: 1.65em }
+.invitation { background: radial-gradient(ellipse at 50% 100%, #ffe7d1, transparent 73%); overflow: clip }
+.finale { text-align: center; padding-block: clamp(40px, 7vw, 110px) clamp(85px, 11vw, 160px) }
+.orbit {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(100%, 800px);
+  margin: 0 auto clamp(20px, 3vw, 44px);
+  container-type: inline-size;
+}
+.orbit img {
+  width: clamp(84px, 18cqw, 144px);
+  height: auto;
+  border-radius: 23%;
+  box-shadow: 0 12px 24px -7px #4d26004d, 0 3px 6px #1112;
+  transform: perspective(450px) rotateY(calc((1 - var(--enter)) * 185deg)) rotateZ(calc(var(--travel) * 30deg));
+}
+.orbit .emoji {
+  position: absolute;
+  width: var(--size, 12%);
+  transform: translate(calc(var(--x) * var(--enter)), calc(var(--y) * var(--enter))) rotate(calc(var(--tilt) + var(--travel) * 70deg));
+  opacity: var(--enter);
+}
+.star { --col: 80%; --row: 66.667%; --x: -18cqw; --y: -7cqw; --tilt: 15deg }
+.dog { --col: 0%; --row: 0%; --x: -31cqw; --y: 5cqw; --tilt: -16deg; --size: 15% }
+.palm { --col: 80%; --row: 100%; --x: -43cqw; --y: -6cqw; --tilt: -20deg }
+.photo { --col: 20%; --row: 0%; --x: 19cqw; --y: 6cqw; --tilt: 13deg; --size: 14% }
+.love { --col: 0%; --row: 66.667%; --x: 31cqw; --y: -7cqw; --tilt: -8deg; --size: 13% }
+.filmstrip { --col: 100%; --row: 33.333%; --x: 43cqw; --y: 3cqw; --tilt: 19deg }
+.finale h2 span { color: var(--accent) }
+.finale .badge { margin: clamp(26px, 3vw, 44px) auto 18px }
+.finale p { font-size: clamp(14px,1.2vw,18px); color: var(--secondary) }
 .invitation-footer {
-  border-top: 1px solid #ffffff23;
-  width: calc(100% - var(--edges) * 2);
-  max-width: 80rem;
-  padding-block: .6rem calc(1.4rem + var(--safe-b));
-  margin-inline: auto;
-  font-size: .875rem;
-  color: #c9c9cf;
-  letter-spacing: -.012em;
+  border-top: 1px solid #3019081a;
+  padding-block: 28px max(42px,env(safe-area-inset-bottom));
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  color: #474444;
 }
-.invitation-footer nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 4.5vw, 1.5rem); justify-content: center }
-.invitation-footer a { display: inline-flex; min-height: 44px; gap: .3em; align-items: center }
-.invitation-footer small { margin-top: .35rem; display: block; color: #a5a5ab; font-size: .8125rem }
-
-@media (max-width: 19.99rem) {
-  .plans-title img { display: none }
+.invitation-footer nav, .invitation-footer a { display: flex; gap: 22px; align-items: center }
+.invitation-footer a { gap: 6px; min-height: 44px }
+.invitation-footer a:hover { text-decoration: underline }
+.invitation-footer small { font-size: 14px }
+@media (max-width: 1000px) {
+  .invitation-footer { justify-content: center; gap: 4px 30px }
+  .invitation-footer small { width: 100%; text-align: center; margin-top: 12px }
 }
-
-@media (max-height: 710px) and (max-width: 839px) {
-  .invitation { padding-top: var(--ceiling) }
-  .invitation-inner { padding-bottom: 12px }
-  .invitation-art { width: min(90vw, 44svh) }
-  .invitation-copy { margin-top: -3svh }
-  .invitation-copy h2 { font-size: min(10vw, 6svh) }
-  .invitation-badge { margin-block: 14px 8px }
-  .invitation-footer { padding-block: 4px }
-  .language { min-height: 44px; padding-bottom: 0 }
+@media (max-width: 800px) {
+  .plans { max-width: 510px; padding-block: 70px 45px }
+  .options { grid-template-columns: 1fr }
+  .plan { padding: 8% }
+  .plan ul { margin-block: 24px 28px; padding-top: 24px }
+  .plan h3 { margin-bottom: .8em }
+  .plan.pro { transform: none }
+  .invitation-footer { flex-direction: column }
+  .invitation-footer nav { gap: 15px; font-size: 14px }
 }
-@media (min-width: 840px) {
-  .plans { padding-inline: var(--edges); background: radial-gradient(ellipse 48% 38% at 93% 62%, #281205, transparent), #000 }
-  .plans-inner, .invitation-inner {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2.5rem, 6vw, 8rem);
-    max-width: 78rem;
-    align-items: center;
-  }
-  .plans-title { margin: 0; align-self: start; padding-top: 3rem }
-  .plans-title h2 { font-size: clamp(4rem, 7.2vw, 7rem) }
-  .plans-title img { position: static; display: block; margin: 1.5rem 0 0 30%; width: 48%; max-width: 16rem }
-  .invitation-inner { width: calc(100% - 2 * var(--edges)); padding-top: 2rem }
-  .invitation-art { width: min(100%, 76svh); mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent) }
-  .invitation-copy { padding: 0; margin: 0; text-align: left; justify-self: start }
-  .invitation-copy h2 { font-size: min(6.25vw, 5.5rem) }
-  .invitation-badge { margin-inline: 0 }
-  .invitation-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1.5rem }
-  .invitation-footer small { margin-top: 0 }
+@media(max-width: 420px) {
+  .price-line { gap: 6px }
+  .period button { font-size: 13px; width: 4.65em }
+  .price { font-size: 29px }
 }
