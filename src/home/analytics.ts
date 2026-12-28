@@ -34,51 +34,30 @@ export function setupAnalytics(en: boolean) {
   const id = import.meta.env.VITE_GA_MEASUREMENT_ID
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return
 
-  const consent = document.createElement('aside')
-  consent.className = 'analytics-consent'
-  consent.hidden = true
-  consent.setAttribute('aria-label', en ? 'Site analytics' : 'Medição do site')
+  let enabled = true
+  try { enabled = localStorage.getItem(preferenceKey) !== 'declined' } catch { /* Use the site default. */ }
 
-  const description = document.createElement('p')
-  description.textContent = en
-    ? 'Allow Google Analytics to measure visits and App Store clicks on this site?'
-    : 'Permitir que o Google Analytics meça visitas e cliques para a App Store neste site?'
-  const reject = document.createElement('button')
-  const allow = document.createElement('button')
-  for (const button of [reject, allow]) button.type = 'button'
-  reject.textContent = en ? 'Decline' : 'Recusar'
-  allow.textContent = en ? 'Allow' : 'Permitir'
-  consent.append(description, reject, allow)
-  document.body.append(consent)
+  const settings = document.createElement('button')
+  settings.type = 'button'
+  settings.className = 'analytics-settings'
+  const label = en ? 'Site analytics' : 'Medição do site'
+  settings.textContent = label
 
-  function getPreference() {
-    try { return localStorage.getItem(preferenceKey) } catch { return null }
-  }
-
-  function choose(value: 'allowed' | 'declined') {
-    try { localStorage.setItem(preferenceKey, value) } catch { /* Keep the choice for this page. */ }
-    consent.hidden = true
-    Reflect.set(window, 'ga-disable-' + id, value === 'declined')
-    if (value === 'allowed' && !loaded) {
+  let loaded = false
+  function update() {
+    settings.setAttribute('aria-pressed', String(enabled))
+    Reflect.set(window, 'ga-disable-' + id, !enabled)
+    if (enabled && !loaded) {
       loaded = true
       loadAnalytics(id)
     }
   }
 
-  let loaded = false
-  reject.addEventListener('click', () => choose('declined'))
-  allow.addEventListener('click', () => choose('allowed'))
-  const settings = document.createElement('button')
-  settings.type = 'button'
-  settings.className = 'analytics-settings'
-  settings.textContent = en ? 'Analytics preferences' : 'Preferências de medição'
-  document.querySelector('.invitation-footer')?.append(settings)
   settings.addEventListener('click', () => {
-    consent.hidden = false
-    reject.focus()
+    enabled = !enabled
+    try { localStorage.setItem(preferenceKey, enabled ? 'allowed' : 'declined') } catch { /* Apply for this page. */ }
+    update()
   })
-
-  const preference = getPreference()
-  if (preference === 'allowed') choose('allowed')
-  else if (preference !== 'declined') consent.hidden = false
+  document.querySelector('.invitation-footer')?.append(settings)
+  update()
 }

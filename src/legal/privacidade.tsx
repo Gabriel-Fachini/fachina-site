@@ -36,9 +36,10 @@ mountLegalPage({
 
       <h2>Medição do site</h2>
       <p>
-        Se você permitir na landing page, o Google Analytics mede visitas, origem de campanha e cliques para
-        a App Store. O Google pode usar cookies para essa medição. Você pode recusar ou mudar sua escolha
-        em Preferências de medição, no rodapé da landing page. Essa coleta se aplica apenas ao site.
+        A landing page usa o Google Analytics para medir visitas, origem de campanha e cliques para a
+        App Store. A medição começa automaticamente quando você abre a página e pode usar cookies.
+        Você pode desativar a coleta neste navegador pelo botão Medição do site, no rodapé da landing page.
+        Essa medição se aplica apenas ao site.
       </p>
 
       <h2>Dados guardados no aparelho</h2>
@@ -101,9 +102,10 @@ mountLegalPage({
 
       <h2>Website analytics</h2>
       <p>
-        If you allow analytics on the landing page, Google Analytics measures visits, campaign sources and
-        clicks to the App Store. Google may use cookies for this measurement. You can decline or change your
-        choice under Analytics preferences in the landing page footer. This collection applies only to the website.
+        The landing page uses Google Analytics to measure visits, campaign sources, and clicks to the
+        App Store. Measurement starts automatically when you open the page and may use cookies.
+        You can turn off collection in this browser using the Site analytics button in the landing page footer.
+        This measurement applies only to the website.
       </p>
 
       <h2>Data stored on the device</h2>
