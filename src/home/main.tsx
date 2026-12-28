@@ -2,11 +2,12 @@ import './analytics.css'
 import { setupAnalytics } from './analytics'
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { site } from '../config'
+import { href, site } from '../config'
 import { Story } from './Story'
 import { Chapters } from './Chapters'
 
 const en = document.documentElement.lang === 'en'
+document.querySelector<HTMLAnchorElement>('[data-policy]')!.href = href(en ? '/privacidade/#en' : '/privacidade/')
 document.querySelectorAll<HTMLAnchorElement>('[data-store]').forEach(link => {
   link.href = site.appStoreUrl
 })

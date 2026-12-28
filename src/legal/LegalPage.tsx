@@ -21,11 +21,13 @@ export function LegalPage({ page, eyebrow, title, meta, children, english }: Pro
       <Nav current={page} />
       <main className="legal">
         <div className="wrap">
-          <p className="legal__eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="legal__meta">
-            {meta} · <a href="#en">English</a>
-          </p>
+          <header className="legal__heading">
+            <p className="legal__eyebrow">{eyebrow}</p>
+            <h1>{title}</h1>
+            <p className="legal__meta">
+              {meta} <span aria-hidden="true">·</span> <a href="#en" lang="en">English</a>
+            </p>
+          </header>
           {children}
           <hr className="legal__divider" />
           <section id="en" lang="en">

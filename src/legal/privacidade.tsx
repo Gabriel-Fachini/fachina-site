@@ -1,5 +1,6 @@
 import { href, site } from '../config'
 import { mountLegalPage } from './mountLegalPage'
+import './privacidade.css'
 
 mountLegalPage({
   page: 'privacidade',

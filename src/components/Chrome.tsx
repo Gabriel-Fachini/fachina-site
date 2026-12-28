@@ -17,7 +17,7 @@ export function Nav({ current }: { current: Page }) {
     <header className="nav">
       <div className="wrap">
         <a className="nav__brand" href={href('/')}>
-          <img src={href('/app-icon.png')} alt="" />
+          <img src={href(current === 'privacidade' ? '/story/brand.webp' : '/app-icon.png')} alt="" />
           Fachina
         </a>
         {link('privacidade', 'Privacidade', 'nav__link--hide-sm')}

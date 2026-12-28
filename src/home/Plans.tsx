@@ -79,7 +79,7 @@ export function Invitation({ en }: { en: boolean }) {
 
       <footer className="invitation-footer wrap">
         <nav aria-label={en ? 'Legal and support' : 'Informações e suporte'}>
-          <a href={href('/privacidade/' + suffix)}>{en ? 'Privacy' : 'Privacidade'}</a>
+          <a href={href('/privacidade/' + suffix)}>{en ? 'Privacy policy' : 'Política de privacidade'}</a>
           <a href={href('/termos/' + suffix)}>{en ? 'Terms of Use' : 'Termos de uso'}</a>
           <a href={href('/suporte/' + suffix)}>{en ? 'Support' : 'Suporte'}</a>
         </nav>

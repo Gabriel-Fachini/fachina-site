@@ -1,0 +1,81 @@
+body.privacy-page {
+  color-scheme: light;
+  --bg: #fffdfb;
+  --bg-alt: #fff4e9;
+  --fg: #1c1c1e;
+  --muted: #59595e;
+  --hair: #38220a24;
+  --card: #fff3e6;
+  --nav: #fffdfbe8;
+  --link: #9d3a00;
+}
+
+.privacy-page .nav { height: auto; min-height: 68px; }
+.privacy-page .nav .wrap { min-height: 68px; }
+.privacy-page .nav__brand {
+  gap: .45em;
+  font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 715;
+  letter-spacing: -.035em;
+}
+.privacy-page .nav__brand img {
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 23%;
+}
+.privacy-page .nav__link { font-size: 15px; }
+
+.privacy-page .legal {
+  padding-block: clamp(26px, 6vw, 76px) clamp(60px, 10vw, 110px);
+}
+.privacy-page .legal .wrap { width: min(744px, 100% - 36px); }
+.privacy-page .legal__heading {
+  padding: clamp(22px, 6vw, 58px);
+  margin-bottom: clamp(30px, 6vw, 52px);
+  border: 1px solid #a74a141e;
+  border-radius: clamp(22px, 4vw, 36px);
+  background: radial-gradient(ellipse at 88% 0%, #ffd3ab 0%, transparent 67%), #fff3e6;
+}
+.privacy-page .legal__eyebrow {
+  color: var(--link);
+  margin-bottom: 12px;
+}
+.privacy-page .legal h1 {
+  max-width: 11ch;
+  font-size: clamp(38px, 7.2vw, 72px);
+  letter-spacing: -.055em;
+  line-height: .99;
+  margin-bottom: 16px;
+}
+.privacy-page .legal__meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .6em;
+  margin: 0;
+  font-size: .94rem;
+}
+.privacy-page .legal__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.privacy-page .legal h2 {
+  font-size: clamp(22px, 3.5vw, 29px);
+  letter-spacing: -.025em;
+}
+.privacy-page .legal p { line-height: 1.62; }
+.privacy-page .legal__card {
+  border: 1px solid #a74a141e;
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 28px);
+}
+.privacy-page .legal a { text-decoration: underline; text-underline-offset: .18em; }
+.privacy-page .legal #en { scroll-margin-top: 90px; }
+.privacy-page a:focus-visible { outline: 3px solid #007aff; outline-offset: 4px; }
+.privacy-page .footer { font-size: 14px; }
+
+@media (max-width: 400px) {
+  .privacy-page .nav .wrap { width: calc(100% - 36px); gap: 12px; }
+}
