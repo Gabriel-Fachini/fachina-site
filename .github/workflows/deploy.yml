@@ -28,6 +28,7 @@ jobs:
       # domain; then the site is served from the root.
       - run: npm run build
         env:
+          VITE_GA_MEASUREMENT_ID: G-FHXH5PD5D8
           BASE_PATH: ${{ hashFiles('public/CNAME') != '' && '/' || '/fachina-site/' }}
       - uses: actions/upload-pages-artifact@v3
         with:

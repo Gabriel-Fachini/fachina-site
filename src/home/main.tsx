@@ -1,3 +1,5 @@
+import './analytics.css'
+import { setupAnalytics } from './analytics'
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { site } from '../config'
@@ -33,6 +35,7 @@ export function Home() {
   useLayoutEffect(() => {
     document.querySelectorAll<HTMLElement>('.bar [hidden], .try, .down').forEach(el => { el.hidden = false })
     document.querySelector<HTMLElement>('.after')!.hidden = true
+    setupAnalytics(en)
     if (location.hash) requestAnimationFrame(() =>
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }))
   }, [])

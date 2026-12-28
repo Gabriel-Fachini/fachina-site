@@ -10,8 +10,8 @@ export const site = {
   /** Terms and privacy are reviewed independently. */
   legalUpdatedAt: '2 de dezembro de 2026',
   legalUpdatedAtEn: 'December 2, 2026',
-  privacyUpdatedAt: '26 de dezembro de 2026',
-  privacyUpdatedAtEn: 'December 26, 2026',
+  privacyUpdatedAt: '28 de dezembro de 2026',
+  privacyUpdatedAtEn: 'December 28, 2026',
 }
 
 /** Builds a link that respects Vite's `base` (GitHub Pages project path or custom domain). */

@@ -30,8 +30,15 @@ mountLegalPage({
 
       <h2>Dados que coletamos</h2>
       <p>
-        Não coletamos nem vendemos seus dados. O Fachina não tem servidores próprios e não usa ferramentas de
+        O app Fachina não coleta nem vende seus dados. O app não tem servidores próprios e não usa ferramentas de
         análise de uso, publicidade ou rastreamento.
+      </p>
+
+      <h2>Medição do site</h2>
+      <p>
+        Se você permitir na landing page, o Google Analytics mede visitas, origem de campanha e cliques para
+        a App Store. O Google pode usar cookies para essa medição. Você pode recusar ou mudar sua escolha
+        em Preferências de medição, no rodapé da landing page. Essa coleta se aplica apenas ao site.
       </p>
 
       <h2>Dados guardados no aparelho</h2>
@@ -88,8 +95,15 @@ mountLegalPage({
 
       <h2>Data we collect</h2>
       <p>
-        We do not collect or sell your data. Fachina has no servers of its own and uses no analytics, advertising
+        The Fachina app does not collect or sell your data. The app has no servers of its own and uses no analytics, advertising
         or tracking tools.
+      </p>
+
+      <h2>Website analytics</h2>
+      <p>
+        If you allow analytics on the landing page, Google Analytics measures visits, campaign sources and
+        clicks to the App Store. Google may use cookies for this measurement. You can decline or change your
+        choice under Analytics preferences in the landing page footer. This collection applies only to the website.
       </p>
 
       <h2>Data stored on the device</h2>
