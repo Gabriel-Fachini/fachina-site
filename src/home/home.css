@@ -131,7 +131,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 h1, h2, h3 { line-height: 1.04; letter-spacing: -.039em; font-weight: 710 }
 h1 {
-  font-size: min(7.32vw, 13.3svh, 109px);
+  font-size: min(6.3vw, 13.3svh, 90px);
   line-height: .99;
   font-weight: 735;
   letter-spacing: -.034em;
@@ -148,6 +148,7 @@ h1 em {
   padding: .05em .055em .07em 0;
 }
 h1 svg { position: absolute; top: 93%; left: 2%; width: 98%; height: .28em; fill: #ff9947 }
+html:lang(pt) h1 svg { top: 101% }
 html:lang(en) h1 { font-size: min(6.93vw, 12.9svh, 101px) }
 .promise p {
   margin-block: clamp(28px, min(3vw, 5svh), 50px) clamp(24px, min(2.45vw, 4svh), 40px);
@@ -210,7 +211,7 @@ html:lang(en) h1 { font-size: min(6.93vw, 12.9svh, 101px) }
   }
   .aura { background: radial-gradient(ellipse 80% 44% at 54% 76%, #ffc7899e, #ffe2c64d 72%, transparent) }
   .promise { padding: 0; margin-inline: auto }
-  h1, html:lang(en) h1 { font-size: clamp(44px, min(14.4vw, 7.45svh), 88px); line-height: .99; letter-spacing: -.037em }
+  h1, html:lang(en) h1 { font-size: clamp(44px, min(13.8vw, 7.45svh), 88px); line-height: .99; letter-spacing: -.037em }
   .promise p {
     font-size: clamp(16px, min(4.5vw, 2.28svh), 22px);
     max-width: 21em;
@@ -233,7 +234,7 @@ html:lang(en) h1 { font-size: min(6.93vw, 12.9svh, 101px) }
   :root { --nav: 54px; --gutter: 4vw }
   .intro { grid-template-columns: 48% 52%; grid-template-rows: 100%; padding-block: calc(var(--safe) + var(--nav)) 12px; text-align: left }
   .promise { margin-left: 0 }
-  h1, html:lang(en) h1 { font-size: min(7.2vw, 12.5svh) }
+  h1, html:lang(en) h1 { font-size: min(6.8vw, 12.5svh) }
   .promise p { text-wrap: pretty; font-size: 15px; margin: 5svh 0 3svh }
   .try { font-size: 14px }
   .badge img { height: 44px }
