@@ -47,11 +47,13 @@ func render(_ english: Bool) throws {
     NSImage(contentsOfFile: "public/story/brand.webp")!.draw(in: tile)
     NSGraphicsContext.restoreGraphicsState()
     label("Fachina", x: 140, y: 494, size: 38, weight: .bold, color: ink)
-    let headline: CGFloat = english ? 85 : 92
-    label(english ? "Your photos," : "Sua galeria,", y: 316, size: headline, weight: .bold, color: ink)
-    label(english ? "less clutter." : "mais leve.", y: 222, size: headline, weight: .bold, color: orange)
-    label(english ? "Free up space on your iPhone" : "Libere espaço no seu iPhone", y: 130, size: 33, weight: .medium, color: ink)
-    label(english ? "with a swipe." : "com um deslize.", y: 90, size: 33, weight: .medium, color: ink)
+    let headline: CGFloat = english ? 92 : 83
+    label(english ? "Save space" : "Libere espaço", y: 325, size: headline, weight: .bold, color: ink)
+    label(english ? "for free." : "de graça.", y: 228, size: 92, weight: .bold, color: orange)
+    label(english ? "Review duplicates and similar photos" : "Revise duplicatas e fotos parecidas",
+          y: 130, size: 32, weight: .medium, color: ink)
+    label(english ? "without subscribing. Pro is optional." : "sem assinar. O Pro é opcional.",
+          y: 89, size: 32, weight: .medium, color: ink)
     photo("sunset", x: 761, y: 374, width: 220, angle: 14)
     photo("beach", x: 1024, y: 289, width: 218, angle: -18)
     photo("dog", x: 893, y: 335, width: 298, angle: -7)
@@ -59,9 +61,11 @@ func render(_ english: Bool) throws {
     label("❤️", x: 1050, y: 452, size: 70, weight: .medium, color: ink)
     label("✨", x: 754, y: 82, size: 54, weight: .medium, color: ink)
     NSGraphicsContext.current = nil
-    let name = english ? "og-en.jpg" : "og-image.jpg"
+    let names = english ? ["og-en-v2.jpg", "og-en.jpg"] : ["og-image-v2.jpg", "og-image.jpg"]
     let jpeg = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9])!
-    try jpeg.write(to: URL(fileURLWithPath: "public/" + name))
+    for name in names {
+        try jpeg.write(to: URL(fileURLWithPath: "public/" + name))
+    }
 }
 
 try render(false)
