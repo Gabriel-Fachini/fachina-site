@@ -35,8 +35,8 @@ function Privacy({ en }: { en: boolean }) {
     <section className="tile private" id="privacidade" data-scene aria-labelledby="private-title">
       <h2 id="private-title">{en ? 'Your photos stay yours' : 'Suas fotos são suas'}</h2>
       <p className="description">{en
-        ? 'Fachina analyzes photos on your iPhone. No account, ads or tracking.'
-        : 'O Fachina analisa as fotos no seu iPhone. Sem cadastro, anúncios ou rastreamento.'}</p>
+        ? 'Fachina analyzes your photos on your iPhone. No account or in-app ads.'
+        : 'O Fachina analisa as fotos no seu iPhone. Sem cadastro nem anúncios no app.'}</p>
       <button className="private-demo" type="button" aria-pressed={hidden}
         aria-label={en ? 'Blur sample photos' : 'Desfocar fotos de exemplo'} onClick={() => setHidden(!hidden)}>
         <span className="mosaic">
