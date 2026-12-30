@@ -35,6 +35,15 @@ mountLegalPage({
         junto. Saiba mais na <a href={href('/privacidade/')}>política de privacidade</a>.
       </p>
 
+      <h2>Meus dados vão para anunciantes?</h2>
+      <p>
+        O Fachina não envia fotos, vídeos, nomes de arquivos, localização nem dados da galeria a anunciantes.
+        A partir da versão 1.2.2, o iOS pode atribuir uma instalação a uma campanha sem identificar você.
+        O envio de etapas de uso e assinatura é opcional. A medição direta com Meta e TikTok, incluindo
+        identificadores do aparelho, exige uma segunda escolha e a permissão de rastreamento do iOS.
+        Você pode desativá-la em Ajustes › Política de privacidade no app.
+      </p>
+
       <h2>Dei acesso só a algumas fotos. E agora?</h2>
       <p>
         O app funciona com acesso limitado, mostrando só as fotos liberadas. Para liberar todas, vá em Ajustes ›
@@ -71,6 +80,15 @@ mountLegalPage({
         Fachina analyzes photos on your iPhone. In versions that display place names, opening the details of a
         photo with a location may send its rounded coordinates to Apple to look up the place name. The photo
         itself is not sent. Learn more in the <a href={href('/privacidade/#en')}>privacy policy</a>.
+      </p>
+
+      <h2>Does my data go to advertisers?</h2>
+      <p>
+        Fachina never sends photos, videos, filenames, locations or library details to advertisers.
+        Starting in version 1.2.2, iOS can attribute an install to a campaign without identifying you.
+        Sharing usage and subscription milestones is optional. Direct measurement with Meta and TikTok,
+        including device identifiers, requires a separate choice and iOS tracking permission.
+        You can turn it off in Settings › Privacy Policy in the app.
       </p>
 
       <h2>I only allowed access to some photos. What now?</h2>
